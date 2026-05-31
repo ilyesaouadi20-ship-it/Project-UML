@@ -1,0 +1,5963 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plateforme de Recrutement – ENI Carthage</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap");
+
+      :root {
+        --bg: #0b0f1a;
+        --surface: #111827;
+        --surface2: #1a2235;
+        --border: #1e3050;
+        --accent: #3b82f6;
+        --accent2: #60a5fa;
+        --gold: #f59e0b;
+        --green: #10b981;
+        --red: #ef4444;
+        --purple: #8b5cf6;
+        --text: #e2e8f0;
+        --muted: #64748b;
+        --include: #10b981;
+        --extend: #f59e0b;
+        --enic-blue: #003f87;
+        --enic-red: #c8102e;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      /* ══════════════════════════════════════
+     COVER PAGE
+  ══════════════════════════════════════ */
+      .cover-page {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+          160deg,
+          #060d1f 0%,
+          #0b1730 40%,
+          #060d1f 100%
+        );
+        position: relative;
+        overflow: hidden;
+        padding: 3rem 2rem;
+      }
+
+      .cover-page::before {
+        content: "";
+        position: absolute;
+        top: -100px;
+        left: -100px;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(0, 63, 135, 0.2) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .cover-page::after {
+        content: "";
+        position: absolute;
+        bottom: -100px;
+        right: -100px;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(200, 16, 46, 0.12) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .cover-grid-lines {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+        background-size: 60px 60px;
+        pointer-events: none;
+      }
+
+      .cover-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        width: 100%;
+        text-align: center;
+      }
+
+      /* ENI Carthage Logo SVG */
+      .logo-container {
+        margin-bottom: 2rem;
+        display: flex;
+        justify-content: center;
+      }
+
+      .logo-box {
+        background: rgba(255, 255, 255, 0.97);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow:
+          0 8px 40px rgba(0, 0, 0, 0.4),
+          0 0 0 1px rgba(255, 255, 255, 0.1);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .logo-img {
+        width: 140px;
+        height: 140px;
+        object-fit: contain;
+        display: block;
+      }
+
+      /* Cover title */
+      .cover-year-badge {
+        display: inline-block;
+        font-family: "Syne", sans-serif;
+        font-size: 0.65rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--accent2);
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        padding: 0.35rem 1rem;
+        border-radius: 2px;
+        margin-bottom: 1.5rem;
+      }
+
+      .cover-title {
+        font-family: "Syne", sans-serif;
+        font-size: 2.8rem;
+        font-weight: 800;
+        line-height: 1.1;
+        color: #fff;
+        margin-bottom: 0.8rem;
+      }
+
+      .cover-title span {
+        color: var(--accent2);
+      }
+
+      .cover-subtitle {
+        font-size: 1rem;
+        color: #94a3b8;
+        margin-bottom: 2.5rem;
+        font-weight: 300;
+        letter-spacing: 0.03em;
+      }
+
+      /* Divider */
+      .cover-divider {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #1e3050, transparent);
+        margin: 2rem 0;
+      }
+
+      /* Info table */
+      .cover-info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        text-align: left;
+        margin-bottom: 2rem;
+      }
+
+      .cover-info-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(59, 130, 246, 0.15);
+        border-radius: 6px;
+        padding: 1rem 1.2rem;
+      }
+
+      .cover-info-label {
+        font-family: "Syne", sans-serif;
+        font-size: 0.62rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.4rem;
+      }
+
+      .cover-info-value {
+        font-size: 0.88rem;
+        color: #e2e8f0;
+        font-weight: 500;
+        line-height: 1.5;
+      }
+
+      .cover-footer {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-top: 2rem;
+      }
+
+      /* ══════════════════════════════════════
+     NAVIGATION
+  ══════════════════════════════════════ */
+      nav {
+        display: flex;
+        gap: 0.5rem;
+        padding: 1rem 3rem;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-wrap: wrap;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      nav button {
+        font-family: "Syne", sans-serif;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        padding: 0.4rem 0.85rem;
+        border-radius: 3px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      nav button:hover {
+        border-color: var(--accent);
+        color: var(--accent2);
+      }
+
+      nav button.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 2.5rem 3rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .section {
+        display: none;
+        animation: fadeIn 0.35s ease;
+      }
+
+      .section.visible {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ══════════════════════════════════════
+     CAHIER DES CHARGES STYLES
+  ══════════════════════════════════════ */
+      .cdc-section-title {
+        font-family: "Syne", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 0.3rem;
+      }
+
+      .cdc-section-sub {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-bottom: 2rem;
+      }
+
+      .cdc-block {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+      }
+
+      .cdc-block-header {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        padding: 0.9rem 1.4rem;
+        border-bottom: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .cdc-num {
+        font-family: "Syne", sans-serif;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--accent);
+        background: rgba(59, 130, 246, 0.12);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .cdc-block-title {
+        font-family: "Syne", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .cdc-block-body {
+        padding: 1.2rem 1.4rem;
+        font-size: 0.87rem;
+        color: #94a3b8;
+        line-height: 1.75;
+      }
+
+      .cdc-block-body strong {
+        color: #e2e8f0;
+      }
+
+      .cdc-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.83rem;
+        margin-top: 0.5rem;
+      }
+
+      .cdc-table th {
+        background: var(--surface2);
+        padding: 0.55rem 1rem;
+        text-align: left;
+        font-family: "Syne", sans-serif;
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .cdc-table td {
+        padding: 0.6rem 1rem;
+        border-bottom: 1px solid rgba(30, 48, 80, 0.4);
+        color: #94a3b8;
+        vertical-align: top;
+      }
+
+      .cdc-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .priority-high {
+        color: #ef4444;
+        font-weight: 600;
+      }
+
+      .priority-med {
+        color: #f59e0b;
+        font-weight: 600;
+      }
+
+      .priority-low {
+        color: #10b981;
+        font-weight: 600;
+      }
+
+      .tag {
+        display: inline-block;
+        font-size: 0.65rem;
+        padding: 0.15rem 0.55rem;
+        border-radius: 2px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-right: 4px;
+      }
+
+      .tag-func {
+        background: rgba(59, 130, 246, 0.15);
+        color: #60a5fa;
+        border: 1px solid rgba(59, 130, 246, 0.25);
+      }
+
+      .tag-nfunc {
+        background: rgba(139, 92, 246, 0.15);
+        color: #a78bfa;
+        border: 1px solid rgba(139, 92, 246, 0.25);
+      }
+
+      .tag-tech {
+        background: rgba(16, 185, 129, 0.15);
+        color: #34d399;
+        border: 1px solid rgba(16, 185, 129, 0.25);
+      }
+
+      .tag-sec {
+        background: rgba(239, 68, 68, 0.15);
+        color: #f87171;
+        border: 1px solid rgba(239, 68, 68, 0.25);
+      }
+
+      .cdc-list {
+        list-style: none;
+        padding: 0;
+        margin: 0.5rem 0 0;
+      }
+
+      .cdc-list li {
+        padding: 0.3rem 0 0.3rem 1.2rem;
+        position: relative;
+        font-size: 0.85rem;
+        color: #94a3b8;
+        line-height: 1.6;
+      }
+
+      .cdc-list li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+        font-size: 0.75rem;
+      }
+
+      /* ══════════════════════════════════════
+     DIAGRAM styles (same as before)
+  ══════════════════════════════════════ */
+      .section-title {
+        font-family: "Syne", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 0.4rem;
+      }
+
+      .section-subtitle {
+        color: var(--muted);
+        font-size: 0.88rem;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+      }
+
+      .diagram-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        margin-bottom: 2.5rem;
+        overflow: hidden;
+      }
+
+      .diagram-header {
+        padding: 1.1rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .diagram-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex-shrink: 0;
+      }
+
+      .diagram-title {
+        font-family: "Syne", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .diagram-body {
+        padding: 1.5rem;
+      }
+
+      svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .explain-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .explain-card {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        padding: 1rem 1.2rem;
+      }
+
+      .explain-card h4 {
+        font-family: "Syne", sans-serif;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--accent2);
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .explain-card p {
+        font-size: 0.82rem;
+        color: #94a3b8;
+        line-height: 1.6;
+      }
+
+      .badge {
+        font-size: 0.65rem;
+        padding: 0.15rem 0.5rem;
+        border-radius: 2px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .badge-include {
+        background: rgba(16, 185, 129, 0.2);
+        color: var(--include);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+      }
+
+      .badge-extend {
+        background: rgba(245, 158, 11, 0.2);
+        color: var(--gold);
+        border: 1px solid rgba(245, 158, 11, 0.3);
+      }
+
+      .badge-actor {
+        background: rgba(139, 92, 246, 0.2);
+        color: var(--purple);
+        border: 1px solid rgba(139, 92, 246, 0.3);
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+        padding: 0.8rem 1rem;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 4px;
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .leg-line {
+        width: 28px;
+        height: 2px;
+      }
+
+      .relation-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1.2rem;
+        font-size: 0.82rem;
+      }
+
+      .relation-table th {
+        background: var(--surface2);
+        padding: 0.6rem 1rem;
+        text-align: left;
+        font-family: "Syne", sans-serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .relation-table td {
+        padding: 0.6rem 1rem;
+        border-bottom: 1px solid rgba(30, 48, 80, 0.5);
+        color: #94a3b8;
+        vertical-align: top;
+      }
+
+      .relation-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .code-name {
+        font-family: monospace;
+        color: var(--accent2);
+        font-size: 0.8rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ════════════════════════════════════════ PAGE DE GARDE ════════════════════════════════════════ -->
+    <div class="cover-page" id="cover">
+      <div class="cover-grid-lines"></div>
+      <div class="cover-inner">
+        <!-- LOGO ENI CARTHAGE -->
+        <div class="logo-container">
+          <div class="logo-box">
+            <img
+              src="eur-ace-logo.png"
+              alt="ENICarthage EUR-ACE Accredited"
+              class="logo-img"
+            />
+          </div>
+        </div>
+        <!-- BADGE -->
+        <div class="cover-year-badge">Année Universitaire 2024 – 2025</div>
+        <!-- TITLE -->
+        <div class="cover-title">
+          Plateforme de<br /><span>Recrutement</span>
+        </div>
+        <div class="cover-subtitle">
+          Rapport de Projet · Analyse, Modélisation & Conception UML
+        </div>
+        <div class="cover-divider"></div>
+        <!-- INFO -->
+        <div class="cover-info-grid">
+          <div class="cover-info-card">
+            <div class="cover-info-label">👨‍💻 Réalisé par</div>
+            <div class="cover-info-value">Ilyes Aouadi<br />Yasmine Mbarek</div>
+          </div>
+          <div class="cover-info-card">
+            <div class="cover-info-label">🎓 Classe</div>
+            <div class="cover-info-value">
+              1ère Année<br />Génie des Systèmes Industriels et Logistiques · C
+            </div>
+          </div>
+          <div class="cover-info-card">
+            <div class="cover-info-label">👩‍🏫 Encadré par</div>
+            <div class="cover-info-value">Madame Kadria Ezzine</div>
+          </div>
+          <div class="cover-info-card">
+            <div class="cover-info-label">📋 Type de projet</div>
+            <div class="cover-info-value">
+              Conception d'une Plateforme de Recrutement<br /><span
+                style="font-size: 0.78rem; color: #64748b"
+                >Publication · CV · Présélection · Entretiens</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="cover-footer">
+          Ce rapport présente le cahier des charges, les diagrammes UML (Cas
+          d'utilisation, Classes, Séquence, États, Activité)<br />
+          ainsi que la conception complète de la plateforme.
+        </div>
+      </div>
+    </div>
+    <!-- NAVIGATION -->
+    <nav>
+      <button onclick="show('cdc')">📄 Cahier des Charges</button>
+      <button onclick="show('uc')">1 · Cas d'utilisation</button>
+      <button onclick="show('class')">2 · Classes</button>
+      <button onclick="show('seq1')">3 · Séquence – Candidature</button>
+      <button onclick="show('seq2')">4 · Séquence – Entretien</button>
+      <button onclick="show('state')">5 · États-Transitions</button>
+      <button onclick="show('activity')">6 · Activité</button>
+      <button onclick="show('obj')">7 · Objet</button>
+    </nav>
+    <main>
+      <!-- ════════════════════════════════════════ CAHIER DES CHARGES ════════════════════════════════════════ -->
+      <div id="cdc" class="section">
+        <div class="cdc-section-title">Cahier des Charges</div>
+        <div class="cdc-section-sub">
+          Plateforme de Recrutement · ENICarthage · 1ère GSIL-C · 2024-2025
+        </div>
+        <!-- 1. Présentation -->
+        <div class="cdc-block">
+          <div class="cdc-block-header">
+            <div class="cdc-num">1</div>
+            <div class="cdc-block-title">Présentation Générale du Projet</div>
+          </div>
+          <div class="cdc-block-body">
+            <p>
+              <strong>Contexte :</strong> Le recrutement traditionnel est
+              souvent long, peu structuré et difficile à suivre pour les deux
+              parties. Ce projet vise à concevoir une
+              <strong>plateforme web de recrutement</strong> permettant aux
+              entreprises de publier des offres d'emploi, aux candidats de
+              postuler en ligne, et au système de gérer l' ensemble du cycle de
+              recrutement de façon centralisée.
+            </p>
+            <br />
+            <p>
+              <strong>Objectif principal :</strong> Développer une application
+              web qui automatise et fluidifie le processus de recrutement,
+              depuis la publication d'une offre jusqu' à la décision finale
+              d'embauche, tout en offrant une expérience optimale aux recruteurs
+              et aux candidats.
+            </p>
+            <br />
+            <p>
+              <strong>Périmètre du système :</strong> La plateforme couvre la
+              gestion des offres d'emploi, le dépôt et la gestion des CV, la
+              présélection automatique des candidatures, la planification et le
+              suivi des entretiens, ainsi que la gestion des statuts des
+              candidats.
+            </p>
+          </div>
+        </div>
+        <!-- 2. Analyse des besoins -->
+        <div class="cdc-block">
+          <div class="cdc-block-header">
+            <div class="cdc-num">2</div>
+            <div class="cdc-block-title">Analyse des Besoins</div>
+          </div>
+          <div class="cdc-block-body">
+            <strong>Acteurs identifiés :</strong>
+            <ul class="cdc-list" style="margin-bottom: 1rem">
+              <li>
+                <strong>Entreprise (Recruteur)</strong> : publie des offres,
+                consulte et gère les candidatures, planifie les entretiens.
+              </li>
+              <li>
+                <strong>Candidat</strong> : recherche des offres, dépose son CV,
+                postule et suit l'avancement de sa candidature.
+              </li>
+              <li>
+                <strong>Administrateur</strong> : gère les comptes utilisateurs,
+                modère les offres et consulte les statistiques globales.
+              </li>
+            </ul>
+            <strong>Besoins fonctionnels :</strong>
+            <table class="cdc-table" style="margin-top: 0.6rem">
+              <tr>
+                <th>ID</th>
+                <th>Acteur</th>
+                <th>Besoin</th>
+                <th>Priorité</th>
+              </tr>
+              <tr>
+                <td>BF01</td>
+                <td>Entreprise</td>
+                <td>Créer un compte entreprise et gérer le profil</td>
+                <td><span class="priority-high">Haute</span></td>
+              </tr>
+              <tr>
+                <td>BF02</td>
+                <td>Entreprise</td>
+                <td>Publier, modifier et clôturer des offres d'emploi</td>
+                <td><span class="priority-high">Haute</span></td>
+              </tr>
+              <tr>
+                <td>BF03</td>
+                <td>Entreprise</td>
+                <td>Consulter et filtrer les candidatures reçues</td>
+                <td><span class="priority-high">Haute</span></td>
+              </tr>
+              <tr>
+                <td>BF04</td>
+                <td>Entreprise</td>
+                <td>Présélectionner des candidats et modifier leur statut</td>
+                <td><span class="priority-high">Haute</span></td>
+              </tr>
+              <tr>
+                <td>BF05</td>
+                <td>Entreprise</td>
+                <td>Planifier et gérer les entretiens</td>
+                <td><span class="priority-high">Haute</span></td>
+              </tr>
+              <tr>
+                <td>BF06</td>
+                <td>Candidat</td>
+                <td>Créer un compte et gérer son profil personnel</td>
+                <td><span class="priority-high">Haute</span></td>
+              </tr>
+              <tr>
+                <td>BF07</td>
+                <td>Candidat</td>
+                <td>
+                  Rechercher des offres par critères (lieu, secteur, salaire)
+                </td>
+                <td><span class="priority-high">Haute</span></td>
+              </tr>
+              <tr>
+                <td>BF08</td>
+                <td>Candidat</td>
+                <td>Déposer un CV (PDF/DOCX) et postuler à une offre</td>
+                <td><span class="priority-high">Haute</span></td>
+              </tr>
+              <tr>
+                <td>BF09</td>
+                <td>Candidat</td>
+                <td>Suivre en temps réel le statut de ses candidatures</td>
+                <td><span class="priority-med">Moyenne</span></td>
+              </tr>
+              <tr>
+                <td>BF10</td>
+                <td>Système</td>
+                <td>
+                  Envoyer des notifications automatiques (email/push) à chaque
+                  changement de statut
+                </td>
+                <td><span class="priority-high">Haute</span></td>
+              </tr>
+              <tr>
+                <td>BF11</td>
+                <td>Système</td>
+                <td>Calculer un score de matching CV/offre automatiquement</td>
+                <td><span class="priority-med">Moyenne</span></td>
+              </tr>
+              <tr>
+                <td>BF12</td>
+                <td>Admin</td>
+                <td>Gérer les utilisateurs et modérer le contenu publié</td>
+                <td><span class="priority-med">Moyenne</span></td>
+              </tr>
+              <tr>
+                <td>BF13</td>
+                <td>Admin</td>
+                <td>Générer des rapports et statistiques de recrutement</td>
+                <td><span class="priority-low">Basse</span></td>
+              </tr>
+            </table>
+            <br />
+            <strong>Besoins non fonctionnels :</strong>
+            <table class="cdc-table" style="margin-top: 0.6rem">
+              <tr>
+                <th>Type</th>
+                <th>Exigence</th>
+              </tr>
+              <tr>
+                <td><span class="tag tag-nfunc">Performance</span></td>
+                <td>
+                  Temps de réponse ≤ 2 secondes pour toutes les opérations de
+                  base.
+                </td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-sec">Sécurité</span></td>
+                <td>
+                  Authentification JWT, chiffrement des mots de passe (bcrypt),
+                  protection HTTPS, RGPD.
+                </td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-nfunc">Disponibilité</span></td>
+                <td>
+                  Taux de disponibilité ≥ 99, 5 % (tolérance 4h/mois de
+                  maintenance).
+                </td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-nfunc">Scalabilité</span></td>
+                <td>
+                  Le système doit supporter 500 utilisateurs simultanés au
+                  lancement.
+                </td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-tech">Compatibilité</span></td>
+                <td>
+                  Compatible avec tous les navigateurs modernes (Chrome,
+                  Firefox, Safari, Edge).
+                </td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-nfunc">Ergonomie</span></td>
+                <td>
+                  Interface responsive (desktop, tablette, mobile). Navigation
+                  intuitive en ≤ 3 clics.
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+        <!-- 3. Modélisation -->
+        <div class="cdc-block">
+          <div class="cdc-block-header">
+            <div class="cdc-num">3</div>
+            <div class="cdc-block-title">Modélisation du Système (UML)</div>
+          </div>
+          <div class="cdc-block-body">
+            <p>
+              La modélisation UML du système comprend les diagrammes suivants,
+              accessibles via la navigation en haut de page :
+            </p>
+            <ul class="cdc-list" style="margin-top: 0.6rem">
+              <li>
+                <strong>Diagramme de Cas d'Utilisation</strong> : 3 acteurs, 13
+                cas d' utilisation, 7 relations «include» et 3 relations
+                «extend» documentées.
+              </li>
+              <li>
+                <strong>Diagramme de Classes</strong> : 7 classes métier
+                (Utilisateur, Entreprise, Candidat, OffreEmploi, CV,
+                Candidature, Entretien, Notification) avec héritage, composition
+                et agrégation.
+              </li>
+              <li>
+                <strong>Diagrammes de Séquence</strong> : 2 scénarios (Processus
+                de candidature et Planification d'entretien) avec messages
+                synchrones, retours et blocs alt.
+              </li>
+              <li>
+                <strong>Diagramme d'États-Transitions</strong> : Cycle de vie
+                complet d' une candidature à travers 6 états.
+              </li>
+              <li>
+                <strong>Diagramme d'Activité</strong> : Flux global avec 3
+                couloirs (swimlanes) Entreprise / Système / Candidat.
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- 4. Conception -->
+        <div class="cdc-block">
+          <div class="cdc-block-header">
+            <div class="cdc-num">4</div>
+            <div class="cdc-block-title">Conception du Système</div>
+          </div>
+          <div class="cdc-block-body">
+            <strong>Modules principaux du système :</strong>
+            <ul class="cdc-list" style="margin-top: 0.6rem">
+              <li>
+                <strong>Module Authentification</strong> : Inscription,
+                connexion, vérification email, réinitialisation mot de passe.
+              </li>
+              <li>
+                <strong>Module Offres</strong> : CRUD complet des offres,
+                recherche full-text, filtres avancés, pagination.
+              </li>
+              <li>
+                <strong>Module CV & Candidature</strong> : Upload de CV, parsing
+                automatique, soumission de candidature, historique.
+              </li>
+              <li>
+                <strong>Module Présélection</strong> : Scoring automatique par
+                matching mot-clés, tableau de bord de tri pour le recruteur.
+              </li>
+              <li>
+                <strong>Module Entretien</strong> : Calendrier de
+                disponibilités, invitation, confirmation, rappels automatiques.
+              </li>
+              <li>
+                <strong>Module Notification</strong> : Notifications email +
+                in-app à chaque changement de statut ou action importante.
+              </li>
+              <li>
+                <strong>Module Administration</strong> : Gestion des comptes,
+                modération des offres, tableau de bord statistiques.
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- 5. Conclusion -->
+        <div class="cdc-block">
+          <div class="cdc-block-header">
+            <div class="cdc-num">5</div>
+            <div class="cdc-block-title">Conclusion</div>
+          </div>
+          <div class="cdc-block-body">
+            <p>
+              Ce projet de <strong>Plateforme de Recrutement</strong> répond à
+              un besoin concret du marché du travail : fluidifier et automatiser
+              le processus de recrutement. La modélisation UML réalisée (cas
+              d'utilisation, classes, séquences, états et activité) fournit une
+              base solide pour le développement futur de cette application.
+            </p>
+            <br />
+            <p>
+              L'architecture 3-tiers choisie garantit la
+              <strong>séparation des responsabilités</strong>, la
+              <strong>maintenabilité</strong> et la
+              <strong>scalabilité</strong> du système. Les diagrammes de
+              séquence et d' états permettront de guider précisément
+              l'implémentation des fonctionnalités clés comme la gestion du
+              cycle de vie des candidatures et le système de notifications
+              automatiques.
+            </p>
+          </div>
+        </div>
+        <!-- Signatures -->
+        <div
+          style="
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1rem;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: &quot;Syne&quot;, sans-serif;
+                font-size: 0.7rem;
+                letter-spacing: 0.12em;
+                color: var(--accent);
+                text-transform: uppercase;
+                margin-bottom: 0.5rem;
+              "
+            >
+              Réalisé par
+            </div>
+            <div style="font-size: 0.95rem; font-weight: 600; color: #e2e8f0">
+              Ilyes Aouadi
+            </div>
+            <div style="font-size: 0.95rem; font-weight: 600; color: #e2e8f0">
+              Yasmine Mbarek
+            </div>
+            <div style="font-size: 0.78rem; color: #64748b; margin-top: 0.3rem">
+              1ère Année GSIL · Section C
+            </div>
+          </div>
+          <div>
+            <div
+              style="
+                font-family: &quot;Syne&quot;, sans-serif;
+                font-size: 0.7rem;
+                letter-spacing: 0.12em;
+                color: var(--accent);
+                text-transform: uppercase;
+                margin-bottom: 0.5rem;
+              "
+            >
+              Encadré par
+            </div>
+            <div style="font-size: 0.95rem; font-weight: 600; color: #e2e8f0">
+              Madame Kadria Ezzine
+            </div>
+            <div style="font-size: 0.78rem; color: #64748b; margin-top: 0.3rem">
+              ENICarthage · 2024-2025
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ═══════════════════════════════════════════════ 1. DIAGRAMME DE CAS D'UTILISATION
+ ═══════════════════════════════════════════════ -->
+      <div id="uc" class="section">
+        <div class="section-title">Diagramme de Cas d'Utilisation</div>
+        <div class="section-subtitle">
+          Acteurs, cas d'utilisation, relations «include», «extend» et
+          associations directes.
+        </div>
+
+        <div class="legend">
+          <div class="legend-item">
+            <div class="leg-line" style="background: #60a5fa"></div>
+            Association
+          </div>
+          <div class="legend-item">
+            <div class="leg-line" style="background: #10b981"></div>
+            «include» (obligatoire)
+          </div>
+          <div class="legend-item">
+            <div class="leg-line" style="background: #f59e0b"></div>
+            «extend» (optionnel)
+          </div>
+          <div class="legend-item">
+            <div
+              style="
+                width: 14px;
+                height: 14px;
+                border: 2px solid #8b5cf6;
+                border-radius: 50%;
+              "
+            ></div>
+            Acteur
+          </div>
+          <div class="legend-item">
+            <div
+              style="
+                width: 30px;
+                height: 14px;
+                border: 1.5px solid #3b82f6;
+                border-radius: 20px;
+              "
+            ></div>
+            Cas d'utilisation
+          </div>
+        </div>
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <div class="diagram-dot"></div>
+            <div class="diagram-title">Système : Plateforme de Recrutement</div>
+          </div>
+          <div class="diagram-body">
+            <svg
+              viewBox="0 0 1100 820"
+              xmlns="http://www.w3.org/2000/svg"
+              style="background: #0d1526; border-radius: 4px"
+            >
+              <defs>
+                <marker
+                  id="arr"
+                  markerWidth="8"
+                  markerHeight="6"
+                  refX="8"
+                  refY="3"
+                  orient="auto"
+                >
+                  <polygon points="0 0, 8 3, 0 6" fill="#60a5fa" />
+                </marker>
+                <marker
+                  id="arr-g"
+                  markerWidth="8"
+                  markerHeight="6"
+                  refX="8"
+                  refY="3"
+                  orient="auto"
+                >
+                  <polygon points="0 0, 8 3, 0 6" fill="#10b981" />
+                </marker>
+                <marker
+                  id="arr-y"
+                  markerWidth="8"
+                  markerHeight="6"
+                  refX="8"
+                  refY="3"
+                  orient="auto"
+                >
+                  <polygon points="0 0, 8 3, 0 6" fill="#f59e0b" />
+                </marker>
+              </defs>
+              <rect
+                x="200"
+                y="20"
+                width="720"
+                height="780"
+                rx="6"
+                fill="none"
+                stroke="#1e3050"
+                stroke-width="1.5"
+              />
+              <text
+                x="560"
+                y="45"
+                text-anchor="middle"
+                fill="#3b82f6"
+                font-family="Syne"
+                font-size="13"
+                font-weight="700"
+              >
+                Plateforme de Recrutement
+              </text>
+              <g transform="translate(60,160)">
+                <circle
+                  cx="0"
+                  cy="-22"
+                  r="14"
+                  fill="none"
+                  stroke="#8b5cf6"
+                  stroke-width="2"
+                />
+                <line
+                  x1="0"
+                  y1="-8"
+                  x2="0"
+                  y2="18"
+                  stroke="#8b5cf6"
+                  stroke-width="2"
+                />
+                <line
+                  x1="-14"
+                  y1="5"
+                  x2="14"
+                  y2="5"
+                  stroke="#8b5cf6"
+                  stroke-width="2"
+                />
+                <line
+                  x1="0"
+                  y1="18"
+                  x2="-10"
+                  y2="36"
+                  stroke="#8b5cf6"
+                  stroke-width="2"
+                />
+                <line
+                  x1="0"
+                  y1="18"
+                  x2="10"
+                  y2="36"
+                  stroke="#8b5cf6"
+                  stroke-width="2"
+                />
+                <text
+                  y="54"
+                  text-anchor="middle"
+                  fill="#a78bfa"
+                  font-family="DM Sans"
+                  font-size="12"
+                  font-weight="500"
+                >
+                  Entreprise
+                </text>
+              </g>
+              <g transform="translate(60,450)">
+                <circle
+                  cx="0"
+                  cy="-22"
+                  r="14"
+                  fill="none"
+                  stroke="#8b5cf6"
+                  stroke-width="2"
+                />
+                <line
+                  x1="0"
+                  y1="-8"
+                  x2="0"
+                  y2="18"
+                  stroke="#8b5cf6"
+                  stroke-width="2"
+                />
+                <line
+                  x1="-14"
+                  y1="5"
+                  x2="14"
+                  y2="5"
+                  stroke="#8b5cf6"
+                  stroke-width="2"
+                />
+                <line
+                  x1="0"
+                  y1="18"
+                  x2="-10"
+                  y2="36"
+                  stroke="#8b5cf6"
+                  stroke-width="2"
+                />
+                <line
+                  x1="0"
+                  y1="18"
+                  x2="10"
+                  y2="36"
+                  stroke="#8b5cf6"
+                  stroke-width="2"
+                />
+                <text
+                  y="54"
+                  text-anchor="middle"
+                  fill="#a78bfa"
+                  font-family="DM Sans"
+                  font-size="12"
+                  font-weight="500"
+                >
+                  Candidat
+                </text>
+              </g>
+              <g transform="translate(1040,300)">
+                <circle
+                  cx="0"
+                  cy="-22"
+                  r="14"
+                  fill="none"
+                  stroke="#8b5cf6"
+                  stroke-width="2"
+                />
+                <line
+                  x1="0"
+                  y1="-8"
+                  x2="0"
+                  y2="18"
+                  stroke="#8b5cf6"
+                  stroke-width="2"
+                />
+                <line
+                  x1="-14"
+                  y1="5"
+                  x2="14"
+                  y2="5"
+                  stroke="#8b5cf6"
+                  stroke-width="2"
+                />
+                <line
+                  x1="0"
+                  y1="18"
+                  x2="-10"
+                  y2="36"
+                  stroke="#8b5cf6"
+                  stroke-width="2"
+                />
+                <line
+                  x1="0"
+                  y1="18"
+                  x2="10"
+                  y2="36"
+                  stroke="#8b5cf6"
+                  stroke-width="2"
+                />
+                <text
+                  y="54"
+                  text-anchor="middle"
+                  fill="#a78bfa"
+                  font-family="DM Sans"
+                  font-size="12"
+                  font-weight="500"
+                >
+                  Administrateur
+                </text>
+              </g>
+              <ellipse
+                cx="360"
+                cy="100"
+                rx="115"
+                ry="25"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="360"
+                y="104"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                S'inscrire / Se connecter
+              </text>
+              <ellipse
+                cx="360"
+                cy="185"
+                rx="115"
+                ry="25"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="360"
+                y="189"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Publier une offre d'emploi
+              </text>
+              <ellipse
+                cx="360"
+                cy="270"
+                rx="115"
+                ry="25"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="360"
+                y="274"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Gérer les offres publiées
+              </text>
+              <ellipse
+                cx="360"
+                cy="355"
+                rx="115"
+                ry="25"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="360"
+                y="359"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Consulter les candidatures
+              </text>
+              <ellipse
+                cx="620"
+                cy="145"
+                rx="115"
+                ry="25"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="620"
+                y="141"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Valider identité
+              </text>
+              <text
+                x="620"
+                y="154"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                (Auth / Email)
+              </text>
+              <ellipse
+                cx="620"
+                cy="250"
+                rx="115"
+                ry="25"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="620"
+                y="254"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Présélectionner candidats
+              </text>
+              <ellipse
+                cx="620"
+                cy="340"
+                rx="115"
+                ry="25"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="620"
+                y="344"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Envoyer notification
+              </text>
+              <ellipse
+                cx="620"
+                cy="430"
+                rx="115"
+                ry="25"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="620"
+                y="434"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Planifier entretien
+              </text>
+              <ellipse
+                cx="620"
+                cy="520"
+                rx="115"
+                ry="25"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="620"
+                y="524"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Gérer statut candidat
+              </text>
+              <ellipse
+                cx="620"
+                cy="610"
+                rx="115"
+                ry="25"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="620"
+                y="614"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Générer rapport recrutement
+              </text>
+              <ellipse
+                cx="360"
+                cy="450"
+                rx="115"
+                ry="25"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="360"
+                y="454"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Rechercher offres
+              </text>
+              <ellipse
+                cx="360"
+                cy="535"
+                rx="115"
+                ry="25"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="360"
+                y="539"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Déposer un CV
+              </text>
+              <ellipse
+                cx="360"
+                cy="620"
+                rx="115"
+                ry="25"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="360"
+                y="624"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Postuler à une offre
+              </text>
+              <ellipse
+                cx="360"
+                cy="705"
+                rx="115"
+                ry="25"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="360"
+                y="709"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Suivre sa candidature
+              </text>
+              <ellipse
+                cx="840"
+                cy="200"
+                rx="105"
+                ry="25"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="840"
+                y="204"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Gérer utilisateurs
+              </text>
+              <ellipse
+                cx="840"
+                cy="300"
+                rx="105"
+                ry="25"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="840"
+                y="304"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Modérer offres
+              </text>
+              <ellipse
+                cx="840"
+                cy="400"
+                rx="105"
+                ry="25"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="840"
+                y="404"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Tableau de bord admin
+              </text>
+              <line
+                x1="105"
+                y1="138"
+                x2="245"
+                y2="100"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <line
+                x1="105"
+                y1="138"
+                x2="245"
+                y2="185"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <line
+                x1="105"
+                y1="138"
+                x2="245"
+                y2="270"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <line
+                x1="105"
+                y1="138"
+                x2="245"
+                y2="355"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <line
+                x1="105"
+                y1="428"
+                x2="245"
+                y2="450"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <line
+                x1="105"
+                y1="428"
+                x2="245"
+                y2="535"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <line
+                x1="105"
+                y1="428"
+                x2="245"
+                y2="620"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <line
+                x1="105"
+                y1="428"
+                x2="245"
+                y2="705"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <line
+                x1="105"
+                y1="428"
+                x2="245"
+                y2="100"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+                stroke-dasharray="3,3"
+                opacity="0.4"
+              />
+              <line
+                x1="1003"
+                y1="278"
+                x2="945"
+                y2="200"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <line
+                x1="1003"
+                y1="278"
+                x2="945"
+                y2="300"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <line
+                x1="1003"
+                y1="278"
+                x2="945"
+                y2="400"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <line
+                x1="475"
+                y1="108"
+                x2="505"
+                y2="132"
+                stroke="#10b981"
+                stroke-width="1.4"
+                stroke-dasharray="5,3"
+                marker-end="url(#arr-g)"
+              />
+              <text
+                x="488"
+                y="116"
+                fill="#10b981"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                «include»
+              </text>
+              <line
+                x1="475"
+                y1="190"
+                x2="505"
+                y2="163"
+                stroke="#10b981"
+                stroke-width="1.4"
+                stroke-dasharray="5,3"
+                marker-end="url(#arr-g)"
+              />
+              <line
+                x1="360"
+                y1="595"
+                x2="360"
+                y2="560"
+                stroke="#10b981"
+                stroke-width="1.4"
+                stroke-dasharray="5,3"
+                marker-end="url(#arr-g)"
+              />
+              <text
+                x="368"
+                y="580"
+                fill="#10b981"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                «include»
+              </text>
+              <line
+                x1="475"
+                y1="355"
+                x2="505"
+                y2="255"
+                stroke="#10b981"
+                stroke-width="1.4"
+                stroke-dasharray="5,3"
+                marker-end="url(#arr-g)"
+              />
+              <text
+                x="484"
+                y="307"
+                fill="#10b981"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                «include»
+              </text>
+              <line
+                x1="620"
+                y1="275"
+                x2="620"
+                y2="315"
+                stroke="#10b981"
+                stroke-width="1.4"
+                stroke-dasharray="5,3"
+                marker-end="url(#arr-g)"
+              />
+              <text
+                x="628"
+                y="298"
+                fill="#10b981"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                «include»
+              </text>
+              <line
+                x1="620"
+                y1="405"
+                x2="620"
+                y2="365"
+                stroke="#10b981"
+                stroke-width="1.4"
+                stroke-dasharray="5,3"
+                marker-end="url(#arr-g)"
+              />
+              <text
+                x="628"
+                y="387"
+                fill="#10b981"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                «include»
+              </text>
+              <line
+                x1="568"
+                y1="508"
+                x2="568"
+                y2="365"
+                stroke="#10b981"
+                stroke-width="1.3"
+                stroke-dasharray="5,3"
+                marker-end="url(#arr-g)"
+              />
+              <line
+                x1="475"
+                y1="705"
+                x2="505"
+                y2="440"
+                stroke="#f59e0b"
+                stroke-width="1.3"
+                stroke-dasharray="5,3"
+                marker-end="url(#arr-y)"
+              />
+              <text
+                x="410"
+                y="590"
+                fill="#f59e0b"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                «extend»
+              </text>
+              <line
+                x1="475"
+                y1="450"
+                x2="505"
+                y2="258"
+                stroke="#f59e0b"
+                stroke-width="1.3"
+                stroke-dasharray="5,3"
+                marker-end="url(#arr-y)"
+              />
+              <text
+                x="490"
+                y="354"
+                fill="#f59e0b"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                «extend»
+              </text>
+              <line
+                x1="735"
+                y1="610"
+                x2="735"
+                y2="405"
+                stroke="#f59e0b"
+                stroke-width="1.3"
+                stroke-dasharray="5,3"
+                marker-end="url(#arr-y)"
+              />
+              <text
+                x="740"
+                y="515"
+                fill="#f59e0b"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                «extend»
+              </text>
+            </svg>
+          </div>
+        </div>
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <div class="diagram-dot" style="background: #10b981"></div>
+            <div class="diagram-title">Relations «include» — Explications</div>
+          </div>
+          <div class="diagram-body">
+            <p style="font-size: 0.83rem; color: #94a3b8; margin-bottom: 1rem">
+              Une relation <strong>«include»</strong> signifie que l'exécution
+              du cas source <strong>INCLUT TOUJOURS</strong> (obligatoirement)
+              l' exécution du cas cible.
+            </p>
+            <table class="relation-table">
+              <tr>
+                <th>Cas source</th>
+                <th>→ include →</th>
+                <th>Cas cible</th>
+                <th>Justification</th>
+              </tr>
+              <tr>
+                <td class="code-name">S'inscrire / Se connecter</td>
+                <td><span class="badge badge-include">include</span></td>
+                <td class="code-name">Valider identité</td>
+                <td>
+                  Toute connexion passe obligatoirement par une vérification d'
+                  identité.
+                </td>
+              </tr>
+              <tr>
+                <td class="code-name">Publier une offre</td>
+                <td><span class="badge badge-include">include</span></td>
+                <td class="code-name">Valider identité</td>
+                <td>L'entreprise doit être authentifiée avant de publier.</td>
+              </tr>
+              <tr>
+                <td class="code-name">Postuler à une offre</td>
+                <td><span class="badge badge-include">include</span></td>
+                <td class="code-name">Déposer un CV</td>
+                <td>
+                  Impossible de postuler sans fournir un CV. Étape systématique
+                  et préalable.
+                </td>
+              </tr>
+              <tr>
+                <td class="code-name">Consulter les candidatures</td>
+                <td><span class="badge badge-include">include</span></td>
+                <td class="code-name">Présélectionner candidats</td>
+                <td>
+                  La consultation déclenche automatiquement un tri/scoring des
+                  dossiers.
+                </td>
+              </tr>
+              <tr>
+                <td class="code-name">Présélectionner candidats</td>
+                <td><span class="badge badge-include">include</span></td>
+                <td class="code-name">Envoyer notification</td>
+                <td>
+                  Chaque décision génère systématiquement une notification au
+                  candidat.
+                </td>
+              </tr>
+              <tr>
+                <td class="code-name">Planifier un entretien</td>
+                <td><span class="badge badge-include">include</span></td>
+                <td class="code-name">Envoyer notification</td>
+                <td>
+                  La planification déclenche toujours un rappel/invitation à
+                  toutes les parties.
+                </td>
+              </tr>
+              <tr>
+                <td class="code-name">Gérer statut candidat</td>
+                <td><span class="badge badge-include">include</span></td>
+                <td class="code-name">Envoyer notification</td>
+                <td>
+                  Tout changement de statut est notifié immédiatement au
+                  candidat.
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <div class="diagram-dot" style="background: #f59e0b"></div>
+            <div class="diagram-title">Relations «extend» — Explications</div>
+          </div>
+          <div class="diagram-body">
+            <p style="font-size: 0.83rem; color: #94a3b8; margin-bottom: 1rem">
+              Une relation <strong>«extend»</strong> signifie que le cas source
+              peut <strong>OPTIONNELLEMENT</strong> étendre le comportement du
+              cas cible, sous certaines conditions.
+            </p>
+            <table class="relation-table">
+              <tr>
+                <th>Cas source</th>
+                <th>→ extend →</th>
+                <th>Cas cible</th>
+                <th>Condition d'extension</th>
+              </tr>
+              <tr>
+                <td class="code-name">Suivre sa candidature</td>
+                <td><span class="badge badge-extend">extend</span></td>
+                <td class="code-name">Planifier entretien</td>
+                <td>
+                  Si le statut passe à «Entretien convoqué», le suivi affiche
+                  les détails — optionnel car tous les candidats n'atteignent
+                  pas cette étape.
+                </td>
+              </tr>
+              <tr>
+                <td class="code-name">Rechercher offres</td>
+                <td><span class="badge badge-extend">extend</span></td>
+                <td class="code-name">Présélectionner candidats</td>
+                <td>
+                  Un algorithme de recommandation peut optionnellement suggérer
+                  des offres selon le profil (matching IA).
+                </td>
+              </tr>
+              <tr>
+                <td class="code-name">Générer rapport</td>
+                <td><span class="badge badge-extend">extend</span></td>
+                <td class="code-name">Tableau de bord admin</td>
+                <td>
+                  L'admin peut optionnellement générer un rapport PDF depuis le
+                  tableau de bord — non requis à chaque consultation.
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- ═══ CLASSES ═══ -->
+      <div id="class" class="section">
+        <div class="section-title">Diagramme de Classes</div>
+        <div class="section-subtitle">
+          Représentation statique du système avec attributs, méthodes et
+          relations (association, agrégation, composition, héritage).
+        </div>
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <div class="diagram-dot"></div>
+            <div class="diagram-title">Classes et Relations</div>
+          </div>
+          <div class="diagram-body">
+            <svg
+              viewBox="0 0 1100 780"
+              xmlns="http://www.w3.org/2000/svg"
+              style="background: #0d1526; border-radius: 4px"
+            >
+              <defs>
+                <marker
+                  id="tri"
+                  markerWidth="10"
+                  markerHeight="8"
+                  refX="0"
+                  refY="4"
+                  orient="auto"
+                >
+                  <polygon
+                    points="10,0 0,4 10,8"
+                    fill="#0d1526"
+                    stroke="#a78bfa"
+                    stroke-width="1.5"
+                  />
+                </marker>
+                <marker
+                  id="diamond"
+                  markerWidth="12"
+                  markerHeight="8"
+                  refX="0"
+                  refY="4"
+                  orient="auto"
+                >
+                  <polygon
+                    points="6,0 12,4 6,8 0,4"
+                    fill="#10b981"
+                    stroke="#10b981"
+                  />
+                </marker>
+                <marker
+                  id="diamond-e"
+                  markerWidth="12"
+                  markerHeight="8"
+                  refX="0"
+                  refY="4"
+                  orient="auto"
+                >
+                  <polygon
+                    points="6,0 12,4 6,8 0,4"
+                    fill="none"
+                    stroke="#f59e0b"
+                    stroke-width="1.5"
+                  />
+                </marker>
+                <marker
+                  id="open"
+                  markerWidth="12"
+                  markerHeight="8"
+                  refX="0"
+                  refY="4"
+                  orient="auto"
+                >
+                  <polyline
+                    points="12,0 0,4 12,8"
+                    fill="none"
+                    stroke="#60a5fa"
+                    stroke-width="1.5"
+                  />
+                </marker>
+              </defs>
+              <g transform="translate(30,60)">
+                <rect
+                  width="200"
+                  height="130"
+                  rx="4"
+                  fill="#0f1c3a"
+                  stroke="#3b82f6"
+                  stroke-width="2"
+                />
+                <rect width="200" height="28" rx="4" fill="#1a2e52" />
+                <rect y="24" width="200" height="4" fill="#1a2e52" />
+                <text
+                  x="100"
+                  y="18"
+                  text-anchor="middle"
+                  fill="#60a5fa"
+                  font-family="Syne"
+                  font-size="12"
+                  font-weight="700"
+                >
+                  «abstract» Utilisateur
+                </text>
+                <line
+                  x1="0"
+                  y1="28"
+                  x2="200"
+                  y2="28"
+                  stroke="#1e3050"
+                  stroke-width="1"
+                />
+                <text
+                  x="8"
+                  y="44"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - id : int
+                </text>
+                <text
+                  x="8"
+                  y="57"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - email : String
+                </text>
+                <text
+                  x="8"
+                  y="70"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - motDePasse : String
+                </text>
+                <text
+                  x="8"
+                  y="83"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - dateInscription : Date
+                </text>
+                <line
+                  x1="0"
+                  y1="90"
+                  x2="200"
+                  y2="90"
+                  stroke="#1e3050"
+                  stroke-width="1"
+                />
+                <text
+                  x="8"
+                  y="104"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + seConnecter() : bool
+                </text>
+                <text
+                  x="8"
+                  y="118"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + seDeconnecter() : void
+                </text>
+              </g>
+              <g transform="translate(30,270)">
+                <rect
+                  width="200"
+                  height="145"
+                  rx="4"
+                  fill="#0f1c3a"
+                  stroke="#3b82f6"
+                  stroke-width="1.5"
+                />
+                <rect width="200" height="26" rx="4" fill="#1a2e52" />
+                <text
+                  x="100"
+                  y="17"
+                  text-anchor="middle"
+                  fill="#60a5fa"
+                  font-family="Syne"
+                  font-size="12"
+                  font-weight="700"
+                >
+                  Entreprise
+                </text>
+                <line
+                  x1="0"
+                  y1="26"
+                  x2="200"
+                  y2="26"
+                  stroke="#1e3050"
+                  stroke-width="1"
+                />
+                <text
+                  x="8"
+                  y="42"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - nomSociete : String
+                </text>
+                <text
+                  x="8"
+                  y="55"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - secteurActivite : String
+                </text>
+                <text
+                  x="8"
+                  y="68"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - adresse : String
+                </text>
+                <text
+                  x="8"
+                  y="81"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - siteWeb : String
+                </text>
+                <line
+                  x1="0"
+                  y1="88"
+                  x2="200"
+                  y2="88"
+                  stroke="#1e3050"
+                  stroke-width="1"
+                />
+                <text
+                  x="8"
+                  y="102"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + publierOffre() : Offre
+                </text>
+                <text
+                  x="8"
+                  y="116"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + consulterCandidatures()
+                </text>
+                <text
+                  x="8"
+                  y="130"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + cloturerOffre(id) : void
+                </text>
+              </g>
+              <g transform="translate(30,490)">
+                <rect
+                  width="200"
+                  height="158"
+                  rx="4"
+                  fill="#0f1c3a"
+                  stroke="#3b82f6"
+                  stroke-width="1.5"
+                />
+                <rect width="200" height="26" rx="4" fill="#1a2e52" />
+                <text
+                  x="100"
+                  y="17"
+                  text-anchor="middle"
+                  fill="#60a5fa"
+                  font-family="Syne"
+                  font-size="12"
+                  font-weight="700"
+                >
+                  Candidat
+                </text>
+                <line
+                  x1="0"
+                  y1="26"
+                  x2="200"
+                  y2="26"
+                  stroke="#1e3050"
+                  stroke-width="1"
+                />
+                <text
+                  x="8"
+                  y="42"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - nom : String
+                </text>
+                <text
+                  x="8"
+                  y="55"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - prenom : String
+                </text>
+                <text
+                  x="8"
+                  y="68"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - telephone : String
+                </text>
+                <text
+                  x="8"
+                  y="81"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - competences : List&lt; String&gt;
+                </text>
+                <line
+                  x1="0"
+                  y1="88"
+                  x2="200"
+                  y2="88"
+                  stroke="#1e3050"
+                  stroke-width="1"
+                />
+                <text
+                  x="8"
+                  y="102"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + rechercherOffres()
+                </text>
+                <text
+                  x="8"
+                  y="116"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + postuler(offre) : void
+                </text>
+                <text
+                  x="8"
+                  y="130"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + suivreCandidature()
+                </text>
+                <text
+                  x="8"
+                  y="144"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + modifierProfil() : void
+                </text>
+              </g>
+              <g transform="translate(320,60)">
+                <rect
+                  width="210"
+                  height="172"
+                  rx="4"
+                  fill="#0f1c3a"
+                  stroke="#3b82f6"
+                  stroke-width="1.5"
+                />
+                <rect width="210" height="26" rx="4" fill="#1a2e52" />
+                <text
+                  x="105"
+                  y="17"
+                  text-anchor="middle"
+                  fill="#60a5fa"
+                  font-family="Syne"
+                  font-size="12"
+                  font-weight="700"
+                >
+                  OffreEmploi
+                </text>
+                <line
+                  x1="0"
+                  y1="26"
+                  x2="210"
+                  y2="26"
+                  stroke="#1e3050"
+                  stroke-width="1"
+                />
+                <text
+                  x="8"
+                  y="42"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - id : int
+                </text>
+                <text
+                  x="8"
+                  y="55"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - titre : String
+                </text>
+                <text
+                  x="8"
+                  y="68"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - description : Text
+                </text>
+                <text
+                  x="8"
+                  y="81"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - salaire : Float
+                </text>
+                <text
+                  x="8"
+                  y="94"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - localisation : String
+                </text>
+                <text
+                  x="8"
+                  y="107"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - statut : Enum
+                </text>
+                <line
+                  x1="0"
+                  y1="114"
+                  x2="210"
+                  y2="114"
+                  stroke="#1e3050"
+                  stroke-width="1"
+                />
+                <text
+                  x="8"
+                  y="128"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + publier() : void
+                </text>
+                <text
+                  x="8"
+                  y="142"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + cloturer() : void
+                </text>
+                <text
+                  x="8"
+                  y="156"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + getCandidatures() : List
+                </text>
+              </g>
+              <g transform="translate(320,310)">
+                <rect
+                  width="210"
+                  height="145"
+                  rx="4"
+                  fill="#0f1c3a"
+                  stroke="#3b82f6"
+                  stroke-width="1.5"
+                />
+                <rect width="210" height="26" rx="4" fill="#1a2e52" />
+                <text
+                  x="105"
+                  y="17"
+                  text-anchor="middle"
+                  fill="#60a5fa"
+                  font-family="Syne"
+                  font-size="12"
+                  font-weight="700"
+                >
+                  CV
+                </text>
+                <line
+                  x1="0"
+                  y1="26"
+                  x2="210"
+                  y2="26"
+                  stroke="#1e3050"
+                  stroke-width="1"
+                />
+                <text
+                  x="8"
+                  y="42"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - id : int
+                </text>
+                <text
+                  x="8"
+                  y="55"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - fichierUrl : String
+                </text>
+                <text
+                  x="8"
+                  y="68"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - dateDepot : DateTime
+                </text>
+                <text
+                  x="8"
+                  y="81"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - formatFichier : String
+                </text>
+                <line
+                  x1="0"
+                  y1="88"
+                  x2="210"
+                  y2="88"
+                  stroke="#1e3050"
+                  stroke-width="1"
+                />
+                <text
+                  x="8"
+                  y="102"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + telecharger() : File
+                </text>
+                <text
+                  x="8"
+                  y="116"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + valider() : bool
+                </text>
+                <text
+                  x="8"
+                  y="130"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + extraireInfos() : Map
+                </text>
+              </g>
+              <g transform="translate(600,180)">
+                <rect
+                  width="215"
+                  height="185"
+                  rx="4"
+                  fill="#0f1c3a"
+                  stroke="#3b82f6"
+                  stroke-width="1.5"
+                />
+                <rect width="215" height="26" rx="4" fill="#1a2e52" />
+                <text
+                  x="107"
+                  y="17"
+                  text-anchor="middle"
+                  fill="#60a5fa"
+                  font-family="Syne"
+                  font-size="12"
+                  font-weight="700"
+                >
+                  Candidature
+                </text>
+                <line
+                  x1="0"
+                  y1="26"
+                  x2="215"
+                  y2="26"
+                  stroke="#1e3050"
+                  stroke-width="1"
+                />
+                <text
+                  x="8"
+                  y="42"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - id : int
+                </text>
+                <text
+                  x="8"
+                  y="55"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - datePostulation : DateTime
+                </text>
+                <text
+                  x="8"
+                  y="68"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - statutActuel : StatutEnum
+                </text>
+                <text
+                  x="8"
+                  y="81"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - lettreMotivation : Text
+                </text>
+                <text
+                  x="8"
+                  y="94"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - scoreMatch : Float
+                </text>
+                <line
+                  x1="0"
+                  y1="101"
+                  x2="215"
+                  y2="101"
+                  stroke="#1e3050"
+                  stroke-width="1"
+                />
+                <text
+                  x="8"
+                  y="115"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + changerStatut(s) : void
+                </text>
+                <text
+                  x="8"
+                  y="129"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + getHistorique() : List
+                </text>
+                <text
+                  x="8"
+                  y="143"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + calculerScore() : Float
+                </text>
+                <text
+                  x="8"
+                  y="157"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + notifierCandidat() : void
+                </text>
+                <text
+                  x="8"
+                  y="171"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + planifierEntretien()
+                </text>
+              </g>
+              <g transform="translate(600,450)">
+                <rect
+                  width="215"
+                  height="145"
+                  rx="4"
+                  fill="#0f1c3a"
+                  stroke="#3b82f6"
+                  stroke-width="1.5"
+                />
+                <rect width="215" height="26" rx="4" fill="#1a2e52" />
+                <text
+                  x="107"
+                  y="17"
+                  text-anchor="middle"
+                  fill="#60a5fa"
+                  font-family="Syne"
+                  font-size="12"
+                  font-weight="700"
+                >
+                  Entretien
+                </text>
+                <line
+                  x1="0"
+                  y1="26"
+                  x2="215"
+                  y2="26"
+                  stroke="#1e3050"
+                  stroke-width="1"
+                />
+                <text
+                  x="8"
+                  y="42"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - id : int
+                </text>
+                <text
+                  x="8"
+                  y="55"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - dateHeure : DateTime
+                </text>
+                <text
+                  x="8"
+                  y="68"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - lieu : String
+                </text>
+                <text
+                  x="8"
+                  y="81"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - commentaire : Text
+                </text>
+                <line
+                  x1="0"
+                  y1="88"
+                  x2="215"
+                  y2="88"
+                  stroke="#1e3050"
+                  stroke-width="1"
+                />
+                <text
+                  x="8"
+                  y="102"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + planifier() : void
+                </text>
+                <text
+                  x="8"
+                  y="116"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + annuler() : void
+                </text>
+                <text
+                  x="8"
+                  y="130"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + enregistrerDecision()
+                </text>
+              </g>
+              <g transform="translate(860,300)">
+                <rect
+                  width="200"
+                  height="130"
+                  rx="4"
+                  fill="#0f1c3a"
+                  stroke="#3b82f6"
+                  stroke-width="1.5"
+                />
+                <rect width="200" height="26" rx="4" fill="#1a2e52" />
+                <text
+                  x="100"
+                  y="17"
+                  text-anchor="middle"
+                  fill="#60a5fa"
+                  font-family="Syne"
+                  font-size="12"
+                  font-weight="700"
+                >
+                  Notification
+                </text>
+                <line
+                  x1="0"
+                  y1="26"
+                  x2="200"
+                  y2="26"
+                  stroke="#1e3050"
+                  stroke-width="1"
+                />
+                <text
+                  x="8"
+                  y="42"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - id : int
+                </text>
+                <text
+                  x="8"
+                  y="55"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - message : String
+                </text>
+                <text
+                  x="8"
+                  y="68"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - dateEnvoi : DateTime
+                </text>
+                <text
+                  x="8"
+                  y="81"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  - type : String
+                </text>
+                <line
+                  x1="0"
+                  y1="88"
+                  x2="200"
+                  y2="88"
+                  stroke="#1e3050"
+                  stroke-width="1"
+                />
+                <text
+                  x="8"
+                  y="102"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + envoyer() : void
+                </text>
+                <text
+                  x="8"
+                  y="116"
+                  fill="#e2e8f0"
+                  font-family="monospace"
+                  font-size="10"
+                >
+                  + marquerLue() : void
+                </text>
+              </g>
+              <line
+                x1="130"
+                y1="270"
+                x2="130"
+                y2="190"
+                stroke="#a78bfa"
+                stroke-width="1.8"
+                marker-end="url(#tri)"
+              />
+              <line
+                x1="130"
+                y1="490"
+                x2="130"
+                y2="190"
+                stroke="#a78bfa"
+                stroke-width="1.8"
+                marker-end="url(#tri)"
+              />
+              <text
+                x="138"
+                y="237"
+                fill="#a78bfa"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                héritage
+              </text>
+              <text
+                x="138"
+                y="395"
+                fill="#a78bfa"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                héritage
+              </text>
+              <line
+                x1="230"
+                y1="340"
+                x2="320"
+                y2="150"
+                stroke="#10b981"
+                stroke-width="1.8"
+                marker-start="url(#diamond)"
+              />
+              <text
+                x="248"
+                y="258"
+                fill="#10b981"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                composition
+              </text>
+              <text
+                x="318"
+                y="145"
+                fill="#f59e0b"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                0..*
+              </text>
+              <text
+                x="235"
+                y="335"
+                fill="#f59e0b"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                1
+              </text>
+              <line
+                x1="230"
+                y1="555"
+                x2="320"
+                y2="385"
+                stroke="#f59e0b"
+                stroke-width="1.8"
+                marker-start="url(#diamond-e)"
+              />
+              <text
+                x="253"
+                y="470"
+                fill="#f59e0b"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                agrégation
+              </text>
+              <line
+                x1="530"
+                y1="150"
+                x2="620"
+                y2="250"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <text
+                x="565"
+                y="200"
+                fill="#60a5fa"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                1..*
+              </text>
+              <line
+                x1="230"
+                y1="570"
+                x2="600"
+                y2="290"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <text
+                x="400"
+                y="440"
+                fill="#60a5fa"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                association
+              </text>
+              <line
+                x1="530"
+                y1="380"
+                x2="600"
+                y2="300"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <line
+                x1="707"
+                y1="365"
+                x2="707"
+                y2="450"
+                stroke="#10b981"
+                stroke-width="1.8"
+                marker-start="url(#diamond)"
+              />
+              <text
+                x="715"
+                y="412"
+                fill="#10b981"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                1
+              </text>
+              <text
+                x="715"
+                y="448"
+                fill="#f59e0b"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                0..1
+              </text>
+              <line
+                x1="815"
+                y1="280"
+                x2="860"
+                y2="340"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <text
+                x="824"
+                y="315"
+                fill="#60a5fa"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                génère
+              </text>
+            </svg>
+          </div>
+        </div>
+        <div class="explain-grid">
+          <div class="explain-card">
+            <h4>Héritage (Généralisation)</h4>
+            <p>
+              <strong>Entreprise</strong> et <strong>Candidat</strong> héritent
+              de <strong>Utilisateur</strong>. Ils partagent email, mot de
+              passe, et les méthodes de connexion.
+            </p>
+          </div>
+          <div class="explain-card">
+            <h4>Composition (losange plein vert)</h4>
+            <p>
+              <strong>Entreprise</strong> compose les
+              <strong>OffresEmploi</strong> : si l'entreprise est supprimée, ses
+              offres disparaissent aussi. Idem pour
+              <strong>Candidature → Entretien</strong>.
+            </p>
+          </div>
+          <div class="explain-card">
+            <h4>Agrégation (losange vide orange)</h4>
+            <p>
+              <strong>Candidat</strong> agrège un ou plusieurs
+              <strong>CV</strong>. Les CV peuvent exister indépendamment et être
+              réutilisés pour plusieurs candidatures.
+            </p>
+          </div>
+          <div class="explain-card">
+            <h4>Association simple (ligne bleue)</h4>
+            <p>
+              <strong>Candidature</strong> relie <strong>OffreEmploi</strong> et
+              <strong>Candidat</strong> : classe-association portant des
+              attributs propres (statut, score, date).
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- ═══ SÉQUENCE 1 ═══ -->
+      <div id="seq1" class="section">
+        <div class="section-title">
+          Diagramme de Séquence — Processus de Candidature
+        </div>
+        <div class="section-subtitle">
+          Échanges de messages entre objets pour le scénario «Candidat postule à
+          une offre».
+        </div>
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <div class="diagram-dot"></div>
+            <div class="diagram-title">
+              Scénario : Dépôt de CV et Postulation
+            </div>
+          </div>
+          <div class="diagram-body">
+            <svg
+              viewBox="0 0 1050 500"
+              xmlns="http://www.w3.org/2000/svg"
+              style="background: #0d1526; border-radius: 4px"
+            >
+              <defs>
+                <marker
+                  id="sa"
+                  markerWidth="8"
+                  markerHeight="6"
+                  refX="8"
+                  refY="3"
+                  orient="auto"
+                >
+                  <polygon points="0 0,8 3,0 6" fill="#60a5fa" />
+                </marker>
+                <marker
+                  id="sr"
+                  markerWidth="8"
+                  markerHeight="6"
+                  refX="8"
+                  refY="3"
+                  orient="auto"
+                >
+                  <polygon points="0 0,8 3,0 6" fill="#94a3b8" />
+                </marker>
+              </defs>
+              <text
+                x="80"
+                y="30"
+                text-anchor="middle"
+                fill="#fff"
+                font-family="Syne"
+                font-size="10"
+                font-weight="700"
+              >
+                :Candidat UI
+              </text>
+              <rect
+                x="30"
+                y="35"
+                width="100"
+                height="26"
+                rx="3"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="80"
+                y="52"
+                text-anchor="middle"
+                fill="#60a5fa"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                Candidat UI
+              </text>
+              <line
+                x1="80"
+                y1="61"
+                x2="80"
+                y2="490"
+                stroke="#1e3050"
+                stroke-width="1.5"
+                stroke-dasharray="6,4"
+              />
+              <text
+                x="280"
+                y="30"
+                text-anchor="middle"
+                fill="#fff"
+                font-family="Syne"
+                font-size="10"
+                font-weight="700"
+              >
+                :AuthService
+              </text>
+              <rect
+                x="230"
+                y="35"
+                width="100"
+                height="26"
+                rx="3"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="280"
+                y="52"
+                text-anchor="middle"
+                fill="#60a5fa"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                Auth Service
+              </text>
+              <line
+                x1="280"
+                y1="61"
+                x2="280"
+                y2="490"
+                stroke="#1e3050"
+                stroke-width="1.5"
+                stroke-dasharray="6,4"
+              />
+              <text
+                x="480"
+                y="30"
+                text-anchor="middle"
+                fill="#fff"
+                font-family="Syne"
+                font-size="10"
+                font-weight="700"
+              >
+                :CVService
+              </text>
+              <rect
+                x="430"
+                y="35"
+                width="100"
+                height="26"
+                rx="3"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="480"
+                y="52"
+                text-anchor="middle"
+                fill="#60a5fa"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                CV Service
+              </text>
+              <line
+                x1="480"
+                y1="61"
+                x2="480"
+                y2="490"
+                stroke="#1e3050"
+                stroke-width="1.5"
+                stroke-dasharray="6,4"
+              />
+              <text
+                x="680"
+                y="30"
+                text-anchor="middle"
+                fill="#fff"
+                font-family="Syne"
+                font-size="10"
+                font-weight="700"
+              >
+                :CandidatureSvc
+              </text>
+              <rect
+                x="630"
+                y="35"
+                width="100"
+                height="26"
+                rx="3"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="680"
+                y="52"
+                text-anchor="middle"
+                fill="#60a5fa"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                Candidature Svc
+              </text>
+              <line
+                x1="680"
+                y1="61"
+                x2="680"
+                y2="490"
+                stroke="#1e3050"
+                stroke-width="1.5"
+                stroke-dasharray="6,4"
+              />
+              <text
+                x="900"
+                y="30"
+                text-anchor="middle"
+                fill="#fff"
+                font-family="Syne"
+                font-size="10"
+                font-weight="700"
+              >
+                :NotifService
+              </text>
+              <rect
+                x="850"
+                y="35"
+                width="100"
+                height="26"
+                rx="3"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="900"
+                y="52"
+                text-anchor="middle"
+                fill="#60a5fa"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                Notif Service
+              </text>
+              <line
+                x1="900"
+                y1="61"
+                x2="900"
+                y2="490"
+                stroke="#1e3050"
+                stroke-width="1.5"
+                stroke-dasharray="6,4"
+              />
+              <rect
+                x="55"
+                y="100"
+                width="50"
+                height="35"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1"
+              />
+              <line
+                x1="105"
+                y1="113"
+                x2="255"
+                y2="113"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#sa)"
+              />
+              <text
+                x="175"
+                y="108"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                login(email, pwd)
+              </text>
+              <rect
+                x="255"
+                y="108"
+                width="50"
+                height="35"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1"
+              />
+              <line
+                x1="255"
+                y1="133"
+                x2="110"
+                y2="133"
+                stroke="#94a3b8"
+                stroke-width="1.2"
+                stroke-dasharray="4,3"
+                marker-end="url(#sr)"
+              />
+              <text
+                x="175"
+                y="148"
+                text-anchor="middle"
+                fill="#94a3b8"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                ↩ token JWT
+              </text>
+              <line
+                x1="105"
+                y1="180"
+                x2="455"
+                y2="180"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#sa)"
+              />
+              <text
+                x="280"
+                y="174"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                deposerCV(fichier, token)
+              </text>
+              <rect
+                x="455"
+                y="175"
+                width="50"
+                height="35"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1"
+              />
+              <line
+                x1="455"
+                y1="205"
+                x2="110"
+                y2="205"
+                stroke="#94a3b8"
+                stroke-width="1.2"
+                stroke-dasharray="4,3"
+                marker-end="url(#sr)"
+              />
+              <text
+                x="280"
+                y="220"
+                text-anchor="middle"
+                fill="#94a3b8"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                ↩ cvId + URL fichier
+              </text>
+              <rect
+                x="20"
+                y="240"
+                width="1010"
+                height="75"
+                rx="4"
+                fill="none"
+                stroke="#1e3050"
+                stroke-width="1.5"
+              />
+              <rect
+                x="20"
+                y="240"
+                width="50"
+                height="16"
+                rx="2"
+                fill="#1a2e52"
+              />
+              <text
+                x="45"
+                y="252"
+                text-anchor="middle"
+                fill="#f59e0b"
+                font-family="Syne"
+                font-size="9"
+                font-weight="700"
+              >
+                alt
+              </text>
+              <text
+                x="220"
+                y="252"
+                fill="#94a3b8"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                [format valide PDF/DOCX]
+              </text>
+              <line
+                x1="105"
+                y1="273"
+                x2="655"
+                y2="273"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#sa)"
+              />
+              <text
+                x="380"
+                y="267"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                postuler(offreId, cvId, lettre)
+              </text>
+              <rect
+                x="655"
+                y="268"
+                width="50"
+                height="35"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1"
+              />
+              <line
+                x1="705"
+                y1="280"
+                x2="875"
+                y2="280"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#sa)"
+              />
+              <text
+                x="790"
+                y="274"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                notifier(«reçue»)
+              </text>
+              <rect
+                x="875"
+                y="276"
+                width="50"
+                height="28"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1"
+              />
+              <line
+                x1="875"
+                y1="300"
+                x2="110"
+                y2="300"
+                stroke="#94a3b8"
+                stroke-width="1.2"
+                stroke-dasharray="4,3"
+                marker-end="url(#sr)"
+              />
+              <line
+                x1="20"
+                y1="305"
+                x2="1030"
+                y2="305"
+                stroke="#1e3050"
+                stroke-width="1"
+                stroke-dasharray="3,3"
+              />
+              <text
+                x="200"
+                y="320"
+                fill="#ef4444"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                [format invalide] → rejetCV() → afficherErreur()
+              </text>
+              <line
+                x1="655"
+                y1="395"
+                x2="110"
+                y2="395"
+                stroke="#94a3b8"
+                stroke-width="1.3"
+                stroke-dasharray="4,3"
+                marker-end="url(#sr)"
+              />
+              <text
+                x="380"
+                y="390"
+                text-anchor="middle"
+                fill="#10b981"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                ↩ candidatureId + statut «reçue»
+              </text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <!-- ═══ SÉQUENCE 2 ═══ -->
+      <div id="seq2" class="section">
+        <div class="section-title">
+          Diagramme de Séquence — Planification d'Entretien
+        </div>
+        <div class="section-subtitle">
+          Scénario «L'entreprise planifie un entretien avec un candidat
+          présélectionné».
+        </div>
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <div class="diagram-dot"></div>
+            <div class="diagram-title">
+              Scénario : Présélection → Planification → Notification
+            </div>
+          </div>
+          <div class="diagram-body">
+            <svg
+              viewBox="0 0 1000 480"
+              xmlns="http://www.w3.org/2000/svg"
+              style="background: #0d1526; border-radius: 4px"
+            >
+              <defs>
+                <marker
+                  id="s2a"
+                  markerWidth="8"
+                  markerHeight="6"
+                  refX="8"
+                  refY="3"
+                  orient="auto"
+                >
+                  <polygon points="0 0,8 3,0 6" fill="#60a5fa" />
+                </marker>
+                <marker
+                  id="s2r"
+                  markerWidth="8"
+                  markerHeight="6"
+                  refX="8"
+                  refY="3"
+                  orient="auto"
+                >
+                  <polygon points="0 0,8 3,0 6" fill="#94a3b8" />
+                </marker>
+              </defs>
+              <rect
+                x="30"
+                y="35"
+                width="100"
+                height="26"
+                rx="3"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="80"
+                y="52"
+                text-anchor="middle"
+                fill="#60a5fa"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                :Entreprise UI
+              </text>
+              <line
+                x1="80"
+                y1="61"
+                x2="80"
+                y2="470"
+                stroke="#1e3050"
+                stroke-width="1.5"
+                stroke-dasharray="6,4"
+              />
+              <rect
+                x="220"
+                y="35"
+                width="110"
+                height="26"
+                rx="3"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="275"
+                y="52"
+                text-anchor="middle"
+                fill="#60a5fa"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                :CandidatureSvc
+              </text>
+              <line
+                x1="275"
+                y1="61"
+                x2="275"
+                y2="470"
+                stroke="#1e3050"
+                stroke-width="1.5"
+                stroke-dasharray="6,4"
+              />
+              <rect
+                x="430"
+                y="35"
+                width="110"
+                height="26"
+                rx="3"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="485"
+                y="52"
+                text-anchor="middle"
+                fill="#60a5fa"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                :EntretienSvc
+              </text>
+              <line
+                x1="485"
+                y1="61"
+                x2="485"
+                y2="470"
+                stroke="#1e3050"
+                stroke-width="1.5"
+                stroke-dasharray="6,4"
+              />
+              <rect
+                x="640"
+                y="35"
+                width="110"
+                height="26"
+                rx="3"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="695"
+                y="52"
+                text-anchor="middle"
+                fill="#60a5fa"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                :NotifSvc
+              </text>
+              <line
+                x1="695"
+                y1="61"
+                x2="695"
+                y2="470"
+                stroke="#1e3050"
+                stroke-width="1.5"
+                stroke-dasharray="6,4"
+              />
+              <rect
+                x="840"
+                y="35"
+                width="110"
+                height="26"
+                rx="3"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="895"
+                y="52"
+                text-anchor="middle"
+                fill="#60a5fa"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                :Candidat UI
+              </text>
+              <line
+                x1="895"
+                y1="61"
+                x2="895"
+                y2="470"
+                stroke="#1e3050"
+                stroke-width="1.5"
+                stroke-dasharray="6,4"
+              />
+              <rect
+                x="55"
+                y="95"
+                width="50"
+                height="30"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1"
+              />
+              <line
+                x1="105"
+                y1="108"
+                x2="250"
+                y2="108"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#s2a)"
+              />
+              <text
+                x="177"
+                y="103"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="9.5"
+              >
+                consulterCandidatures(offreId)
+              </text>
+              <rect
+                x="250"
+                y="108"
+                width="50"
+                height="28"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1"
+              />
+              <line
+                x1="300"
+                y1="122"
+                x2="60"
+                y2="122"
+                stroke="#94a3b8"
+                stroke-width="1.2"
+                stroke-dasharray="4,3"
+                marker-end="url(#s2r)"
+              />
+              <text
+                x="177"
+                y="137"
+                text-anchor="middle"
+                fill="#94a3b8"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                ↩ liste candidats scorés
+              </text>
+              <line
+                x1="105"
+                y1="162"
+                x2="250"
+                y2="162"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#s2a)"
+              />
+              <text
+                x="177"
+                y="157"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="9.5"
+              >
+                preselectionner(candidatureId)
+              </text>
+              <line
+                x1="300"
+                y1="177"
+                x2="60"
+                y2="177"
+                stroke="#94a3b8"
+                stroke-width="1.2"
+                stroke-dasharray="4,3"
+                marker-end="url(#s2r)"
+              />
+              <text
+                x="177"
+                y="192"
+                text-anchor="middle"
+                fill="#94a3b8"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                ↩ statut «présélectionné»
+              </text>
+              <line
+                x1="105"
+                y1="217"
+                x2="460"
+                y2="217"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#s2a)"
+              />
+              <text
+                x="283"
+                y="211"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="9.5"
+              >
+                planifierEntretien(date, lieu, candidatureId)
+              </text>
+              <rect
+                x="460"
+                y="212"
+                width="50"
+                height="30"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1"
+              />
+              <line
+                x1="510"
+                y1="227"
+                x2="670"
+                y2="227"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#s2a)"
+              />
+              <text
+                x="590"
+                y="221"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                envoyer(cand, «entretien»)
+              </text>
+              <rect
+                x="670"
+                y="222"
+                width="50"
+                height="30"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1"
+              />
+              <line
+                x1="720"
+                y1="235"
+                x2="875"
+                y2="235"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#s2a)"
+              />
+              <text
+                x="797"
+                y="229"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                push/email notification
+              </text>
+              <line
+                x1="875"
+                y1="250"
+                x2="720"
+                y2="250"
+                stroke="#94a3b8"
+                stroke-width="1.2"
+                stroke-dasharray="4,3"
+                marker-end="url(#s2r)"
+              />
+              <line
+                x1="670"
+                y1="257"
+                x2="515"
+                y2="257"
+                stroke="#94a3b8"
+                stroke-width="1.2"
+                stroke-dasharray="4,3"
+                marker-end="url(#s2r)"
+              />
+              <line
+                x1="460"
+                y1="262"
+                x2="110"
+                y2="262"
+                stroke="#94a3b8"
+                stroke-width="1.2"
+                stroke-dasharray="4,3"
+                marker-end="url(#s2r)"
+              />
+              <text
+                x="283"
+                y="278"
+                text-anchor="middle"
+                fill="#94a3b8"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                ↩ entretienId + confirmation
+              </text>
+              <line
+                x1="105"
+                y1="308"
+                x2="250"
+                y2="308"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#s2a)"
+              />
+              <text
+                x="177"
+                y="302"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="9.5"
+              >
+                mettreAJourStatut(«entretien convoqué»)
+              </text>
+              <line
+                x1="300"
+                y1="322"
+                x2="60"
+                y2="322"
+                stroke="#94a3b8"
+                stroke-width="1.2"
+                stroke-dasharray="4,3"
+                marker-end="url(#s2r)"
+              />
+              <line
+                x1="875"
+                y1="360"
+                x2="720"
+                y2="360"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#s2a)"
+              />
+              <text
+                x="797"
+                y="354"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                confirmerPresence(entretienId)
+              </text>
+              <rect
+                x="670"
+                y="355"
+                width="50"
+                height="28"
+                fill="#1a2e52"
+                stroke="#3b82f6"
+                stroke-width="1"
+              />
+              <line
+                x1="670"
+                y1="368"
+                x2="515"
+                y2="368"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#s2a)"
+              />
+              <line
+                x1="460"
+                y1="378"
+                x2="250"
+                y2="378"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#s2a)"
+              />
+              <line
+                x1="300"
+                y1="390"
+                x2="60"
+                y2="390"
+                stroke="#94a3b8"
+                stroke-width="1.2"
+                stroke-dasharray="4,3"
+                marker-end="url(#s2r)"
+              />
+              <text
+                x="177"
+                y="410"
+                text-anchor="middle"
+                fill="#10b981"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                ✓ Présence confirmée — statut «entretien planifié»
+              </text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <!-- ═══ ÉTATS ═══ -->
+      <div id="state" class="section">
+        <div class="section-title">
+          Diagramme d'États-Transitions — Candidature
+        </div>
+        <div class="section-subtitle">
+          Cycle de vie complet d'une candidature depuis la soumission jusqu' à
+          la décision finale.
+        </div>
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <div class="diagram-dot" style="background: #10b981"></div>
+            <div class="diagram-title">Machine à États : Candidature</div>
+          </div>
+          <div class="diagram-body">
+            <svg
+              viewBox="0 0 950 700"
+              xmlns="http://www.w3.org/2000/svg"
+              style="background: #0d1526; border-radius: 4px"
+            >
+              <defs>
+                <marker
+                  id="sta"
+                  markerWidth="8"
+                  markerHeight="6"
+                  refX="8"
+                  refY="3"
+                  orient="auto"
+                >
+                  <polygon points="0 0,8 3,0 6" fill="#60a5fa" />
+                </marker>
+                <marker
+                  id="str"
+                  markerWidth="8"
+                  markerHeight="6"
+                  refX="8"
+                  refY="3"
+                  orient="auto"
+                >
+                  <polygon points="0 0,8 3,0 6" fill="#ef4444" />
+                </marker>
+                <marker
+                  id="stg"
+                  markerWidth="8"
+                  markerHeight="6"
+                  refX="8"
+                  refY="3"
+                  orient="auto"
+                >
+                  <polygon points="0 0,8 3,0 6" fill="#10b981" />
+                </marker>
+              </defs>
+              <circle cx="90" cy="60" r="12" fill="#3b82f6" />
+              <line
+                x1="90"
+                y1="72"
+                x2="90"
+                y2="118"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#sta)"
+              />
+              <rect
+                x="30"
+                y="120"
+                width="120"
+                height="50"
+                rx="20"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="2"
+              />
+              <text
+                x="90"
+                y="148"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="Syne"
+                font-size="12"
+                font-weight="700"
+              >
+                Reçue
+              </text>
+              <line
+                x1="90"
+                y1="170"
+                x2="90"
+                y2="228"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#sta)"
+              />
+              <text
+                x="100"
+                y="205"
+                fill="#94a3b8"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                télécharger CV
+              </text>
+              <rect
+                x="30"
+                y="230"
+                width="120"
+                height="50"
+                rx="20"
+                fill="#0f1c3a"
+                stroke="#f59e0b"
+                stroke-width="2"
+              />
+              <text
+                x="90"
+                y="258"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="Syne"
+                font-size="12"
+                font-weight="700"
+              >
+                En examen
+              </text>
+              <line
+                x1="90"
+                y1="280"
+                x2="90"
+                y2="330"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#sta)"
+              />
+              <text
+                x="100"
+                y="310"
+                fill="#94a3b8"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                évaluer
+              </text>
+              <rect
+                x="200"
+                y="330"
+                width="145"
+                height="50"
+                rx="20"
+                fill="#0f1c3a"
+                stroke="#10b981"
+                stroke-width="2"
+              />
+              <text
+                x="272"
+                y="358"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="Syne"
+                font-size="11"
+                font-weight="700"
+              >
+                Présélectionnée
+              </text>
+              <rect
+                x="30"
+                y="450"
+                width="120"
+                height="50"
+                rx="20"
+                fill="#1a0a0a"
+                stroke="#ef4444"
+                stroke-width="2"
+              />
+              <text
+                x="90"
+                y="478"
+                text-anchor="middle"
+                fill="#ef4444"
+                font-family="Syne"
+                font-size="12"
+                font-weight="700"
+              >
+                Rejetée
+              </text>
+              <line
+                x1="272"
+                y1="380"
+                x2="272"
+                y2="428"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#sta)"
+              />
+              <text
+                x="285"
+                y="410"
+                fill="#94a3b8"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                planifier
+              </text>
+              <rect
+                x="197"
+                y="430"
+                width="150"
+                height="50"
+                rx="20"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="2"
+              />
+              <text
+                x="272"
+                y="458"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="Syne"
+                font-size="11"
+                font-weight="700"
+              >
+                Entretien planifié
+              </text>
+              <line
+                x1="272"
+                y1="480"
+                x2="272"
+                y2="538"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#sta)"
+              />
+              <text
+                x="285"
+                y="515"
+                fill="#94a3b8"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                tenir entretien
+              </text>
+              <rect
+                x="197"
+                y="540"
+                width="150"
+                height="50"
+                rx="20"
+                fill="#0f1c3a"
+                stroke="#8b5cf6"
+                stroke-width="2"
+              />
+              <text
+                x="272"
+                y="568"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="Syne"
+                font-size="11"
+                font-weight="700"
+              >
+                Entretien effectué
+              </text>
+              <line
+                x1="347"
+                y1="565"
+                x2="520"
+                y2="565"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#sta)"
+              />
+              <text
+                x="435"
+                y="558"
+                fill="#94a3b8"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                décider
+              </text>
+              <rect
+                x="520"
+                y="540"
+                width="120"
+                height="50"
+                rx="20"
+                fill="#0a1a0f"
+                stroke="#10b981"
+                stroke-width="2"
+              />
+              <text
+                x="580"
+                y="568"
+                text-anchor="middle"
+                fill="#10b981"
+                font-family="Syne"
+                font-size="12"
+                font-weight="700"
+              >
+                Acceptée
+              </text>
+              <rect
+                x="520"
+                y="450"
+                width="120"
+                height="50"
+                rx="20"
+                fill="#1a0a0a"
+                stroke="#ef4444"
+                stroke-width="2"
+              />
+              <text
+                x="580"
+                y="478"
+                text-anchor="middle"
+                fill="#ef4444"
+                font-family="Syne"
+                font-size="12"
+                font-weight="700"
+              >
+                Refusée
+              </text>
+              <line
+                x1="347"
+                y1="555"
+                x2="520"
+                y2="470"
+                stroke="#ef4444"
+                stroke-width="1.5"
+                stroke-dasharray="4,3"
+                marker-end="url(#str)"
+              />
+              <line
+                x1="90"
+                y1="330"
+                x2="90"
+                y2="450"
+                stroke="#ef4444"
+                stroke-width="1.5"
+                stroke-dasharray="4,3"
+                marker-end="url(#str)"
+              />
+              <text
+                x="10"
+                y="395"
+                fill="#ef4444"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                [non retenu]
+              </text>
+              <text
+                x="105"
+                y="395"
+                fill="#10b981"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                [retenu]
+              </text>
+              <line
+                x1="200"
+                y1="455"
+                x2="150"
+                y2="455"
+                stroke="#ef4444"
+                stroke-width="1.5"
+                stroke-dasharray="4,3"
+                marker-end="url(#str)"
+              />
+              <circle
+                cx="580"
+                cy="640"
+                r="14"
+                fill="none"
+                stroke="#10b981"
+                stroke-width="2"
+              />
+              <circle cx="580" cy="640" r="9" fill="#10b981" />
+              <line
+                x1="580"
+                y1="590"
+                x2="580"
+                y2="626"
+                stroke="#10b981"
+                stroke-width="1.5"
+                marker-end="url(#stg)"
+              />
+              <circle
+                cx="90"
+                cy="560"
+                r="14"
+                fill="none"
+                stroke="#ef4444"
+                stroke-width="2"
+              />
+              <circle cx="90" cy="560" r="9" fill="#ef4444" />
+              <line
+                x1="90"
+                y1="500"
+                x2="90"
+                y2="546"
+                stroke="#ef4444"
+                stroke-width="1.5"
+                marker-end="url(#str)"
+              />
+              <line
+                x1="150"
+                y1="355"
+                x2="200"
+                y2="355"
+                stroke="#10b981"
+                stroke-width="1.5"
+                marker-end="url(#stg)"
+              />
+              <text
+                x="680"
+                y="250"
+                fill="#60a5fa"
+                font-family="Syne"
+                font-size="11"
+                font-weight="700"
+              >
+                Légende :
+              </text>
+              <circle cx="690" cy="270" r="7" fill="#3b82f6" />
+              <text
+                x="705"
+                y="274"
+                fill="#94a3b8"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                État initial
+              </text>
+              <rect
+                x="683"
+                y="288"
+                width="14"
+                height="14"
+                rx="7"
+                fill="none"
+                stroke="#10b981"
+                stroke-width="1.5"
+              />
+              <text
+                x="705"
+                y="299"
+                fill="#94a3b8"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                État positif final
+              </text>
+              <rect
+                x="683"
+                y="310"
+                width="14"
+                height="14"
+                rx="7"
+                fill="none"
+                stroke="#ef4444"
+                stroke-width="1.5"
+              />
+              <text
+                x="705"
+                y="321"
+                fill="#94a3b8"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                État négatif final
+              </text>
+              <line
+                x1="680"
+                y1="338"
+                x2="720"
+                y2="338"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#sta)"
+              />
+              <text
+                x="728"
+                y="342"
+                fill="#94a3b8"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                Transition standard
+              </text>
+              <line
+                x1="680"
+                y1="358"
+                x2="720"
+                y2="358"
+                stroke="#ef4444"
+                stroke-width="1.5"
+                stroke-dasharray="4,3"
+                marker-end="url(#str)"
+              />
+              <text
+                x="728"
+                y="362"
+                fill="#94a3b8"
+                font-family="DM Sans"
+                font-size="10"
+              >
+                Transition de rejet
+              </text>
+            </svg>
+          </div>
+        </div>
+        <div class="explain-grid">
+          <div class="explain-card">
+            <h4>État «Reçue»</h4>
+            <p>
+              État initial après soumission. Le système confirme la réception,
+              notifie le candidat et analyse le CV automatiquement.
+            </p>
+          </div>
+          <div class="explain-card">
+            <h4>État «En examen»</h4>
+            <p>
+              Le recruteur consulte le dossier. Un score de matching est
+              calculé. Deux sorties : présélectionné ou rejeté.
+            </p>
+          </div>
+          <div class="explain-card">
+            <h4>État «Présélectionnée»</h4>
+            <p>
+              Candidature retenue pour entretien. Une notification est envoyée.
+              Le recruteur planifie un créneau.
+            </p>
+          </div>
+          <div class="explain-card">
+            <h4>État «Entretien planifié»</h4>
+            <p>
+              Date et lieu confirmés. Rappel automatique 24h avant. Le candidat
+              confirme sa présence.
+            </p>
+          </div>
+          <div class="explain-card">
+            <h4>État «Acceptée»</h4>
+            <p>
+              Décision finale positive. Le candidat reçoit une offre formelle.
+              L'offre d' emploi est clôturée si le poste est pourvu.
+            </p>
+          </div>
+          <div class="explain-card">
+            <h4>État «Rejetée / Refusée»</h4>
+            <p>
+              Décision négative à n'importe quelle étape. Email de refus envoyé.
+              Candidature archivée pour 6 mois.
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- ═══ ACTIVITÉ ═══ -->
+      <div id="activity" class="section">
+        <div class="section-title">
+          Diagramme d'Activité — Flux global de recrutement
+        </div>
+        <div class="section-subtitle">
+          Vue transversale du processus complet avec 3 couloirs (swimlanes) :
+          Entreprise | Système | Candidat.
+        </div>
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <div class="diagram-dot" style="background: #8b5cf6"></div>
+            <div class="diagram-title">
+              Swimlanes : Entreprise · Système · Candidat
+            </div>
+          </div>
+          <div class="diagram-body">
+            <svg
+              viewBox="0 0 1000 780"
+              xmlns="http://www.w3.org/2000/svg"
+              style="background: #0d1526; border-radius: 4px"
+            >
+              <defs>
+                <marker
+                  id="acta"
+                  markerWidth="8"
+                  markerHeight="6"
+                  refX="8"
+                  refY="3"
+                  orient="auto"
+                >
+                  <polygon points="0 0,8 3,0 6" fill="#60a5fa" />
+                </marker>
+                <marker
+                  id="actg"
+                  markerWidth="8"
+                  markerHeight="6"
+                  refX="8"
+                  refY="3"
+                  orient="auto"
+                >
+                  <polygon points="0 0,8 3,0 6" fill="#10b981" />
+                </marker>
+                <marker
+                  id="actr"
+                  markerWidth="8"
+                  markerHeight="6"
+                  refX="8"
+                  refY="3"
+                  orient="auto"
+                >
+                  <polygon points="0 0,8 3,0 6" fill="#ef4444" />
+                </marker>
+              </defs>
+              <rect
+                x="0"
+                y="0"
+                width="333"
+                height="780"
+                fill="rgba(59,130,246,0.04)"
+                stroke="#1e3050"
+                stroke-width="1"
+              />
+              <rect
+                x="333"
+                y="0"
+                width="334"
+                height="780"
+                fill="rgba(139,92,246,0.04)"
+                stroke="#1e3050"
+                stroke-width="1"
+              />
+              <rect
+                x="667"
+                y="0"
+                width="333"
+                height="780"
+                fill="rgba(16,185,129,0.04)"
+                stroke="#1e3050"
+                stroke-width="1"
+              />
+              <text
+                x="166"
+                y="25"
+                text-anchor="middle"
+                fill="#3b82f6"
+                font-family="Syne"
+                font-size="13"
+                font-weight="700"
+              >
+                Entreprise
+              </text>
+              <text
+                x="500"
+                y="25"
+                text-anchor="middle"
+                fill="#8b5cf6"
+                font-family="Syne"
+                font-size="13"
+                font-weight="700"
+              >
+                Système
+              </text>
+              <text
+                x="834"
+                y="25"
+                text-anchor="middle"
+                fill="#10b981"
+                font-family="Syne"
+                font-size="13"
+                font-weight="700"
+              >
+                Candidat
+              </text>
+              <line
+                x1="0"
+                y1="32"
+                x2="1000"
+                y2="32"
+                stroke="#1e3050"
+                stroke-width="1"
+              />
+              <circle cx="166" cy="65" r="10" fill="#3b82f6" />
+              <line
+                x1="166"
+                y1="75"
+                x2="166"
+                y2="105"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#acta)"
+              />
+              <rect
+                x="96"
+                y="107"
+                width="140"
+                height="38"
+                rx="19"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="166"
+                y="130"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Créer offre d'emploi
+              </text>
+              <line
+                x1="166"
+                y1="145"
+                x2="166"
+                y2="175"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#acta)"
+              />
+              <rect
+                x="380"
+                y="177"
+                width="140"
+                height="38"
+                rx="19"
+                fill="#0f1c3a"
+                stroke="#8b5cf6"
+                stroke-width="1.5"
+              />
+              <text
+                x="450"
+                y="200"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Valider et publier offre
+              </text>
+              <line
+                x1="236"
+                y1="175"
+                x2="380"
+                y2="196"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#acta)"
+              />
+              <line
+                x1="450"
+                y1="215"
+                x2="450"
+                y2="255"
+                stroke="#8b5cf6"
+                stroke-width="1.5"
+                marker-end="url(#acta)"
+              />
+              <rect
+                x="380"
+                y="257"
+                width="140"
+                height="38"
+                rx="19"
+                fill="#0f1c3a"
+                stroke="#8b5cf6"
+                stroke-width="1.5"
+              />
+              <text
+                x="450"
+                y="280"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Notifier candidats
+              </text>
+              <line
+                x1="520"
+                y1="276"
+                x2="697"
+                y2="276"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#acta)"
+              />
+              <rect
+                x="760"
+                y="257"
+                width="140"
+                height="38"
+                rx="19"
+                fill="#0f1c3a"
+                stroke="#10b981"
+                stroke-width="1.5"
+              />
+              <text
+                x="830"
+                y="280"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Rechercher &amp; postuler
+              </text>
+              <line
+                x1="830"
+                y1="295"
+                x2="830"
+                y2="335"
+                stroke="#10b981"
+                stroke-width="1.5"
+                marker-end="url(#actg)"
+              />
+              <rect
+                x="760"
+                y="337"
+                width="140"
+                height="38"
+                rx="19"
+                fill="#0f1c3a"
+                stroke="#10b981"
+                stroke-width="1.5"
+              />
+              <text
+                x="830"
+                y="360"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Déposer CV
+              </text>
+              <line
+                x1="760"
+                y1="356"
+                x2="520"
+                y2="356"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#acta)"
+              />
+              <rect
+                x="380"
+                y="337"
+                width="140"
+                height="38"
+                rx="19"
+                fill="#0f1c3a"
+                stroke="#8b5cf6"
+                stroke-width="1.5"
+              />
+              <text
+                x="450"
+                y="360"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Analyser &amp; scorer CV
+              </text>
+              <line
+                x1="450"
+                y1="375"
+                x2="450"
+                y2="415"
+                stroke="#8b5cf6"
+                stroke-width="1.5"
+                marker-end="url(#acta)"
+              />
+              <polygon
+                points="450,415 490,435 450,455 410,435"
+                fill="#0f1c3a"
+                stroke="#f59e0b"
+                stroke-width="1.5"
+              />
+              <text
+                x="450"
+                y="439"
+                text-anchor="middle"
+                fill="#f59e0b"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                Score ≥ seuil ?
+              </text>
+              <line
+                x1="450"
+                y1="455"
+                x2="450"
+                y2="495"
+                stroke="#10b981"
+                stroke-width="1.5"
+                marker-end="url(#actg)"
+              />
+              <text
+                x="458"
+                y="479"
+                fill="#10b981"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                Oui
+              </text>
+              <line
+                x1="490"
+                y1="435"
+                x2="760"
+                y2="435"
+                stroke="#ef4444"
+                stroke-width="1.5"
+                stroke-dasharray="4,3"
+                marker-end="url(#actr)"
+              />
+              <text
+                x="625"
+                y="428"
+                text-anchor="middle"
+                fill="#ef4444"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                Non → notifier rejet
+              </text>
+              <line
+                x1="380"
+                y1="497"
+                x2="236"
+                y2="497"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#acta)"
+              />
+              <rect
+                x="96"
+                y="478"
+                width="140"
+                height="38"
+                rx="19"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="166"
+                y="501"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Présélectionner
+              </text>
+              <line
+                x1="166"
+                y1="516"
+                x2="166"
+                y2="556"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+                marker-end="url(#acta)"
+              />
+              <rect
+                x="96"
+                y="558"
+                width="140"
+                height="38"
+                rx="19"
+                fill="#0f1c3a"
+                stroke="#3b82f6"
+                stroke-width="1.5"
+              />
+              <text
+                x="166"
+                y="581"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Planifier entretien
+              </text>
+              <line
+                x1="236"
+                y1="577"
+                x2="380"
+                y2="577"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#acta)"
+              />
+              <rect
+                x="380"
+                y="558"
+                width="140"
+                height="38"
+                rx="19"
+                fill="#0f1c3a"
+                stroke="#8b5cf6"
+                stroke-width="1.5"
+              />
+              <text
+                x="450"
+                y="581"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Notifier entretien
+              </text>
+              <line
+                x1="520"
+                y1="577"
+                x2="760"
+                y2="577"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#acta)"
+              />
+              <rect
+                x="760"
+                y="558"
+                width="140"
+                height="38"
+                rx="19"
+                fill="#0f1c3a"
+                stroke="#10b981"
+                stroke-width="1.5"
+              />
+              <text
+                x="830"
+                y="581"
+                text-anchor="middle"
+                fill="#e2e8f0"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Confirmer présence
+              </text>
+              <line
+                x1="760"
+                y1="596"
+                x2="236"
+                y2="640"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+                marker-end="url(#acta)"
+              />
+              <polygon
+                points="166,640 206,660 166,680 126,660"
+                fill="#0f1c3a"
+                stroke="#f59e0b"
+                stroke-width="1.5"
+              />
+              <text
+                x="166"
+                y="664"
+                text-anchor="middle"
+                fill="#f59e0b"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                Retenu ?
+              </text>
+              <line
+                x1="166"
+                y1="680"
+                x2="166"
+                y2="720"
+                stroke="#10b981"
+                stroke-width="1.5"
+                marker-end="url(#actg)"
+              />
+              <line
+                x1="206"
+                y1="660"
+                x2="380"
+                y2="660"
+                stroke="#ef4444"
+                stroke-width="1.5"
+                stroke-dasharray="4,3"
+                marker-end="url(#actr)"
+              />
+              <circle
+                cx="166"
+                cy="740"
+                r="14"
+                fill="none"
+                stroke="#10b981"
+                stroke-width="2"
+              />
+              <circle cx="166" cy="740" r="9" fill="#10b981" />
+              <rect
+                x="380"
+                y="640"
+                width="140"
+                height="38"
+                rx="19"
+                fill="#1a0a0a"
+                stroke="#ef4444"
+                stroke-width="1.5"
+              />
+              <text
+                x="450"
+                y="663"
+                text-anchor="middle"
+                fill="#ef4444"
+                font-family="DM Sans"
+                font-size="11"
+              >
+                Notifier refus
+              </text>
+              <circle
+                cx="450"
+                cy="740"
+                r="14"
+                fill="none"
+                stroke="#ef4444"
+                stroke-width="2"
+              />
+              <circle cx="450" cy="740" r="9" fill="#ef4444" />
+              <line
+                x1="450"
+                y1="678"
+                x2="450"
+                y2="726"
+                stroke="#ef4444"
+                stroke-width="1.5"
+                marker-end="url(#actr)"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+      <!-- ═══ OBJETS ═══ -->
+      <div id="obj" class="section">
+        <div class="section-title">Diagramme d'Objets</div>
+        <div class="section-subtitle">
+          Instances concrètes du système : Scénario d'une candidature.
+        </div>
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <div class="diagram-dot" style="background: #eab308"></div>
+            <div class="diagram-title">Objets et Liens</div>
+          </div>
+          <div class="diagram-body">
+            <svg
+              viewBox="0 0 1140 490"
+              xmlns="http://www.w3.org/2000/svg"
+              style="background: #0d1526; border-radius: 4px"
+            >
+              <g transform="translate(20,20)">
+                <rect
+                  width="205"
+                  height="96"
+                  rx="4"
+                  fill="#0f1c3a"
+                  stroke="#3b82f6"
+                  stroke-width="1.5"
+                />
+                <rect width="205" height="24" rx="4" fill="#1a2e52" />
+                <text
+                  x="102"
+                  y="16"
+                  text-anchor="middle"
+                  fill="#60a5fa"
+                  font-family="monospace"
+                  font-size="10"
+                  font-weight="700"
+                  text-decoration="underline"
+                >
+                  techcorp : Entreprise
+                </text>
+                <line x1="0" y1="24" x2="205" y2="24" stroke="#1e3050" />
+                <text
+                  x="6"
+                  y="37"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  nomSociete = "TechCorp SA"
+                </text>
+                <text
+                  x="6"
+                  y="50"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  secteurActivite = "IT"
+                </text>
+                <text
+                  x="6"
+                  y="63"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  adresse = "Tunis"
+                </text>
+                <text
+                  x="6"
+                  y="76"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  siteWeb = "techcorp.tn"
+                </text>
+              </g>
+              <g transform="translate(20,290)">
+                <rect
+                  width="205"
+                  height="84"
+                  rx="4"
+                  fill="#0f1c3a"
+                  stroke="#3b82f6"
+                  stroke-width="1.5"
+                />
+                <rect width="205" height="24" rx="4" fill="#1a2e52" />
+                <text
+                  x="102"
+                  y="16"
+                  text-anchor="middle"
+                  fill="#60a5fa"
+                  font-family="monospace"
+                  font-size="10"
+                  font-weight="700"
+                  text-decoration="underline"
+                >
+                  ilyes : Candidat
+                </text>
+                <line x1="0" y1="24" x2="205" y2="24" stroke="#1e3050" />
+                <text
+                  x="6"
+                  y="37"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  nom = "Aouadi"
+                </text>
+                <text
+                  x="6"
+                  y="50"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  prenom = "Ilyes"
+                </text>
+                <text
+                  x="6"
+                  y="63"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  telephone = "22 456 789"
+                </text>
+              </g>
+              <g transform="translate(310,20)">
+                <rect
+                  width="215"
+                  height="110"
+                  rx="4"
+                  fill="#0f1c3a"
+                  stroke="#3b82f6"
+                  stroke-width="1.5"
+                />
+                <rect width="215" height="24" rx="4" fill="#1a2e52" />
+                <text
+                  x="107"
+                  y="16"
+                  text-anchor="middle"
+                  fill="#60a5fa"
+                  font-family="monospace"
+                  font-size="10"
+                  font-weight="700"
+                  text-decoration="underline"
+                >
+                  offre1 : OffreEmploi
+                </text>
+                <line x1="0" y1="24" x2="215" y2="24" stroke="#1e3050" />
+                <text
+                  x="6"
+                  y="37"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  id = 1
+                </text>
+                <text
+                  x="6"
+                  y="50"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  titre = "Dev Junior"
+                </text>
+                <text
+                  x="6"
+                  y="63"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  salaire = 1800.0
+                </text>
+                <text
+                  x="6"
+                  y="76"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  localisation = "Tunis"
+                </text>
+                <text
+                  x="6"
+                  y="89"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  statut = PUBLIEE
+                </text>
+              </g>
+              <g transform="translate(310,290)">
+                <rect
+                  width="215"
+                  height="97"
+                  rx="4"
+                  fill="#0f1c3a"
+                  stroke="#3b82f6"
+                  stroke-width="1.5"
+                />
+                <rect width="215" height="24" rx="4" fill="#1a2e52" />
+                <text
+                  x="107"
+                  y="16"
+                  text-anchor="middle"
+                  fill="#60a5fa"
+                  font-family="monospace"
+                  font-size="10"
+                  font-weight="700"
+                  text-decoration="underline"
+                >
+                  cv1 : CV
+                </text>
+                <line x1="0" y1="24" x2="215" y2="24" stroke="#1e3050" />
+                <text
+                  x="6"
+                  y="37"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  id = 101
+                </text>
+                <text
+                  x="6"
+                  y="50"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  fichierUrl = "ilyes.pdf"
+                </text>
+                <text
+                  x="6"
+                  y="63"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  dateDepot = 2025-03-10
+                </text>
+                <text
+                  x="6"
+                  y="76"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  formatFichier = "PDF"
+                </text>
+              </g>
+              <g transform="translate(630,170)">
+                <rect
+                  width="225"
+                  height="110"
+                  rx="4"
+                  fill="#0f1c3a"
+                  stroke="#10b981"
+                  stroke-width="2"
+                />
+                <rect width="225" height="24" rx="4" fill="#0a2a1e" />
+                <text
+                  x="112"
+                  y="16"
+                  text-anchor="middle"
+                  fill="#34d399"
+                  font-family="monospace"
+                  font-size="10"
+                  font-weight="700"
+                  text-decoration="underline"
+                >
+                  cand1 : Candidature
+                </text>
+                <line x1="0" y1="24" x2="225" y2="24" stroke="#1e3050" />
+                <text
+                  x="6"
+                  y="37"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  id = 201
+                </text>
+                <text
+                  x="6"
+                  y="50"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  datePostulation = 2025-03-11
+                </text>
+                <text
+                  x="6"
+                  y="63"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  statut = PRESELECTIONNEE
+                </text>
+                <text
+                  x="6"
+                  y="76"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  scoreMatch = 0.87
+                </text>
+                <text
+                  x="6"
+                  y="89"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  lettre = "..."
+                </text>
+              </g>
+              <g transform="translate(940,20)">
+                <rect
+                  width="185"
+                  height="97"
+                  rx="4"
+                  fill="#0f1c3a"
+                  stroke="#3b82f6"
+                  stroke-width="1.5"
+                />
+                <rect width="185" height="24" rx="4" fill="#1a2e52" />
+                <text
+                  x="92"
+                  y="16"
+                  text-anchor="middle"
+                  fill="#60a5fa"
+                  font-family="monospace"
+                  font-size="10"
+                  font-weight="700"
+                  text-decoration="underline"
+                >
+                  entretien1 : Entretien
+                </text>
+                <line x1="0" y1="24" x2="185" y2="24" stroke="#1e3050" />
+                <text
+                  x="6"
+                  y="37"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  id = 301
+                </text>
+                <text
+                  x="6"
+                  y="50"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  date = 2025-03-20 10:00
+                </text>
+                <text
+                  x="6"
+                  y="63"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  lieu = "TechCorp"
+                </text>
+                <text
+                  x="6"
+                  y="76"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  commentaire = "Tech"
+                </text>
+              </g>
+              <g transform="translate(940,310)">
+                <rect
+                  width="185"
+                  height="97"
+                  rx="4"
+                  fill="#0f1c3a"
+                  stroke="#3b82f6"
+                  stroke-width="1.5"
+                />
+                <rect width="185" height="24" rx="4" fill="#1a2e52" />
+                <text
+                  x="92"
+                  y="16"
+                  text-anchor="middle"
+                  fill="#60a5fa"
+                  font-family="monospace"
+                  font-size="10"
+                  font-weight="700"
+                  text-decoration="underline"
+                >
+                  notif1 : Notification
+                </text>
+                <line x1="0" y1="24" x2="185" y2="24" stroke="#1e3050" />
+                <text
+                  x="6"
+                  y="37"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  id = 401
+                </text>
+                <text
+                  x="6"
+                  y="50"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  message = "Retenu"
+                </text>
+                <text
+                  x="6"
+                  y="63"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  date = 2025-03-12
+                </text>
+                <text
+                  x="6"
+                  y="76"
+                  fill="#94a3b8"
+                  font-family="monospace"
+                  font-size="9"
+                >
+                  type = "EMAIL"
+                </text>
+              </g>
+              <line
+                x1="225"
+                y1="55"
+                x2="310"
+                y2="68"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <text
+                x="265"
+                y="48"
+                text-anchor="middle"
+                fill="#60a5fa"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                publie
+              </text>
+              <line
+                x1="120"
+                y1="290"
+                x2="415"
+                y2="387"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <text
+                x="240"
+                y="335"
+                text-anchor="middle"
+                fill="#60a5fa"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                possède
+              </text>
+              <line
+                x1="225"
+                y1="325"
+                x2="630"
+                y2="230"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <text
+                x="415"
+                y="263"
+                text-anchor="middle"
+                fill="#60a5fa"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                soumet
+              </text>
+              <line
+                x1="525"
+                y1="75"
+                x2="630"
+                y2="195"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <text
+                x="582"
+                y="128"
+                text-anchor="middle"
+                fill="#60a5fa"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                concerne
+              </text>
+              <line
+                x1="525"
+                y1="338"
+                x2="630"
+                y2="255"
+                stroke="#60a5fa"
+                stroke-width="1.3"
+              />
+              <text
+                x="581"
+                y="310"
+                text-anchor="middle"
+                fill="#60a5fa"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                attache
+              </text>
+              <line
+                x1="855"
+                y1="205"
+                x2="940"
+                y2="80"
+                stroke="#10b981"
+                stroke-width="1.3"
+              />
+              <text
+                x="905"
+                y="138"
+                text-anchor="middle"
+                fill="#10b981"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                planifie
+              </text>
+              <line
+                x1="855"
+                y1="252"
+                x2="940"
+                y2="340"
+                stroke="#10b981"
+                stroke-width="1.3"
+              />
+              <text
+                x="905"
+                y="305"
+                text-anchor="middle"
+                fill="#10b981"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                génère
+              </text>
+            </svg>
+          </div>
+        </div>
+        <div class="explain-grid">
+          <div class="explain-card">
+            <h4>techcorp : Entreprise</h4>
+            <p>Instance représentant l'entreprise ayant publié l'offre.</p>
+          </div>
+          <div class="explain-card">
+            <h4>ilyes : Candidat</h4>
+            <p>Instance représentant le candidat postulant.</p>
+          </div>
+          <div class="explain-card">
+            <h4>offre1 : OffreEmploi</h4>
+            <p>L'offre d'emploi spécifique pour un poste de développeur.</p>
+          </div>
+          <div class="explain-card">
+            <h4>cv1 : CV</h4>
+            <p>Le document PDF soumis par le candidat.</p>
+          </div>
+          <div class="explain-card">
+            <h4>cand1 : Candidature</h4>
+            <p>
+              L'association entre le candidat et l'offre, avec son état actuel.
+            </p>
+          </div>
+          <div class="explain-card">
+            <h4>entretien1 &amp; notif1</h4>
+            <p>Les objets générés suite à la présélection de la candidature.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script>
+      function show(id) {
+        document
+          .querySelectorAll(".section")
+          .forEach((s) => s.classList.remove("visible"));
+        document
+          .querySelectorAll("nav button")
+          .forEach((b) => b.classList.remove("active"));
+        document.getElementById(id).classList.add("visible");
+        event.target.classList.add("active");
+      }
+
+      // Show CDC by default
+      document.querySelector("nav button").classList.add("active");
+      document.getElementById("cdc").classList.add("visible");
+    </script>
+  </body>
+</html>
